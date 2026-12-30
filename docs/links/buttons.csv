@@ -1,0 +1,151 @@
+section,button,what it does,goes to,quote pop-up: item,quote pop-up: machine,css class
+Hero banner,Request Quote,Opens the Granulators Request pop-up,#granulatorsModal,,,tc-hero__action
+Hero banner,Schedule Pickup,Opens the Schedule Pickup pop-up,#pickupModal,,,tc-hero__action
+Hero banner,Have a card on file? Pay My Bill,Opens the page in a new tab,https://pci.jotform.com/form/261734971116661,,,tc-hero__action
+Hero banner,Credit Application,Opens the page in a new tab,https://form.jotform.com/240656874741465,,,tc-hero__action tc-hero__action--credit
+Hero banner,Shop Now,Scrolls to the product list,#products,,,tc-hero__button tc-hero__button--primary
+Hero banner,Contact Us,Opens the page,https://lagrinding.com/contact/,,,tc-hero__button tc-hero__button--secondary
+Express Delivery bar,Terms & restrictions apply.,Opens the page,https://lagrinding.com/terms-and-conditions/,,,
+Express Delivery bar,Shop Now,Scrolls to the product list,#products,,,hd-express__btn
+OEM Compatible strip,Cumberland,Filters the product list on this page: Compatible Machine = Cumberland,#products,,,
+OEM Compatible strip,Foremost,Filters the product list on this page: Compatible Machine = Foremost,#products,,,
+OEM Compatible strip,Nelmor,Filters the product list on this page: Compatible Machine = Nelmor,#products,,,
+OEM Compatible strip,Rapid,Filters the product list on this page: Compatible Machine = Rapid,#products,,,
+OEM Compatible strip,Herbold,Filters the product list on this page: Compatible Machine = Herbold,#products,,,
+OEM Compatible strip,Conair,Filters the product list on this page: Compatible Machine = Conair,#products,,,
+OEM Compatible strip,Ball & Jewell,Filters the product list on this page: Compatible Machine = Ball & Jewell,#products,,,
+OEM Compatible strip,Wortex,Filters the product list on this page: Compatible Machine = Wortex,#products,,,
+Shop Granulators,Categories & Filters,Opens the left menu as a drawer (phones),(on this page),,,hd-side__open
+Offers carousel,Shop All Knives & Screens,Scrolls to the product list,#products,,,hd-cta
+Offers carousel,Terms & restrictions apply.,Opens the page,https://lagrinding.com/terms-and-conditions/,,,
+Offers carousel,Shop Now,Scrolls to the product list,#products,,,hd-cta
+Offers carousel,Visit us! (Visit us: L.A. Grinding),Opens the page,https://lagrinding.com/,,,
+Offers carousel,L.A. Grinding,Opens the page,https://lagrinding.com/,,,
+Offers carousel,818-846-9134,Calls,tel:+18188469134,,,
+Offers carousel,Hours & Directions (L.A. Grinding: hours and directions),Opens the page,https://lagrinding.com/hours-and-directions/,,,hd-cta
+Offers carousel,Visit us! (Visit us: Arizona Grinding),Opens the page,https://lagrinding.com/arizona-grinding/,,,
+Offers carousel,Arizona Grinding,Opens the page,https://lagrinding.com/arizona-grinding/,,,
+Offers carousel,623-780-9134,Calls,tel:+16237809134,,,
+Offers carousel,Hours & Directions (Arizona Grinding: hours and directions),Opens the page,https://lagrinding.com/hours-and-directions/,,,hd-cta
+Offers carousel,Previous,Moves the carousel,(on this page),,,
+Offers carousel,Next,Moves the carousel,(on this page),,,
+Banner: Not sure which part fits?,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Help finding a part,,
+Shop by Industry,Plastic (card),Opens the page,https://lagrinding.com/shop/?swoof=1&pa_main-industry=plastic,,,
+Shop by Industry,See products (See Plastic products on this page),Filters the product list on this page: Industry = Plastic,#products,,,gr-see
+Shop by Industry,Recycling and Waste management (card),Opens the page,https://lagrinding.com/shop/?swoof=1&pa_main-industry=recycling-and-waste-management,,,
+Shop by Industry,See products (See Recycling and Waste management products on this page),Filters the product list on this page: Industry = Recycling and Waste management,#products,,,gr-see
+Shop by Industry,Previous,Moves the carousel,(on this page),,,
+Shop by Industry,Next,Moves the carousel,(on this page),,,
+Shop Parts by Brand,Cumberland (card),Filters the product list on this page: Compatible Machine = Cumberland,#products,,,hd-c
+Shop Parts by Brand,Foremost (card),Filters the product list on this page: Compatible Machine = Foremost,#products,,,hd-c
+Shop Parts by Brand,Nelmor (card),Filters the product list on this page: Compatible Machine = Nelmor,#products,,,hd-c
+Shop Parts by Brand,Rapid (card),Filters the product list on this page: Compatible Machine = Rapid,#products,,,hd-c
+Shop Parts by Brand,Herbold (card),Filters the product list on this page: Compatible Machine = Herbold,#products,,,hd-c
+"Knives, Screens & Services",Granulator Knives (card),Filters the product list on this page: Categories = Rotor Knives or Bed Knives,#products,,,
+"Knives, Screens & Services",Technical Data (Granulator Knives technical data),Opens the Granulator Knives tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Granulator Knives,,hd-btn
+"Knives, Screens & Services",Granulator Screens (card),Filters the product list on this page: Categories = Screens,#products,,,
+"Knives, Screens & Services",Technical Data (Granulator Screens technical data),Opens the Granulator Screens tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Granulator Screens,,hd-btn
+"Knives, Screens & Services",Tire Recycling (card),Filters the product list on this page: Categories = Tire Shredder Knives,#products,,,
+"Knives, Screens & Services",Technical Data (Tire Recycling technical data),Opens the Tire Recycling tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Tire Recycling,,hd-btn
+"Knives, Screens & Services",Shop Granulators (card),Opens the page,https://lagrinding.com/product-category/granulators/,,,
+"Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Shop Granulators,,hd-btn
+"Knives, Screens & Services",Pelletizer Knives (card),Filters the product list on this page: Categories = Pelletizer Knives,#products,,,
+"Knives, Screens & Services",Technical Data (Pelletizer Knives technical data),Opens the Granulator Knives tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Pelletizer Knives,,hd-btn
+"Knives, Screens & Services",Shredder Knives (card),Filters the product list on this page: Categories = Crown Shredders or Flat Cutters,#products,,,
+"Knives, Screens & Services",Technical Data (Shredder Knives technical data),Opens the Granulator Knives tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Shredder Knives,,hd-btn
+"Knives, Screens & Services",Sharpening (card),Opens the page,https://lagrinding.com/sharpening/,,,
+"Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Sharpening,,hd-btn
+"Knives, Screens & Services",Custom Knives & Screens (card),Opens the Granulators Request pop-up,#granulatorsModal,Custom Knives & Screens,,hd-c__go
+"Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Custom Knives & Screens,,hd-btn
+"Knives, Screens & Services",Previous,Moves the carousel,(on this page),,,
+"Knives, Screens & Services",Next,Moves the carousel,(on this page),,,
+Shop by Category,Rotor Knives (card),Filters the product list on this page: Categories = Rotor Knives,#products,,,hd-c hd-c--s
+Shop by Category,Bed Knives (card),Filters the product list on this page: Categories = Bed Knives,#products,,,hd-c hd-c--s
+Shop by Category,Screens (card),Filters the product list on this page: Categories = Screens,#products,,,hd-c hd-c--s
+Shop by Category,Tire Shredder Knives (card),Filters the product list on this page: Categories = Tire Shredder Knives,#products,,,hd-c hd-c--s
+Shop by Category,Pelletizer Knives (card),Filters the product list on this page: Categories = Pelletizer Knives,#products,,,hd-c hd-c--s
+Shop by Category,Crown Shredders (card),Filters the product list on this page: Categories = Crown Shredders,#products,,,hd-c hd-c--s
+Shop by Category,Flat Cutters (card),Filters the product list on this page: Categories = Flat Cutters,#products,,,hd-c hd-c--s
+Shop by Category,Block Knives (card),Filters the product list on this page: Categories = Block Knives,#products,,,hd-c hd-c--s
+Shop by Category,Previous,Moves the carousel,(on this page),,,
+Shop by Category,Next,Moves the carousel,(on this page),,,
+Reviews,Read more (Read the full review by Dean J on Google),Opens the page in a new tab,"https://www.google.com/search?q=LA+Grinding+Co+California#lrd=0x80c2955ec7d6b935:0xba9ab8d6cb3a3330,1",,,
+Reviews,Read more (Read the full review by Derek Klaas on Google),Opens the page in a new tab,"https://www.google.com/search?q=LA+Grinding+Co+California#lrd=0x80c2955ec7d6b935:0xba9ab8d6cb3a3330,1",,,
+Reviews,Read more (Read the full review by Tim Hermes on Google),Opens the page in a new tab,"https://www.google.com/search?q=LA+Grinding+Co+California#lrd=0x80c2955ec7d6b935:0xba9ab8d6cb3a3330,1",,,
+Reviews,Previous,Moves the carousel,(on this page),,,
+Reviews,Next,Moves the carousel,(on this page),,,
+Reviews,Leave a Google Review →,Opens the page in a new tab,"https://www.google.com/search?q=LA+Grinding+Co+California#lrd=0x80c2955ec7d6b935:0xba9ab8d6cb3a3330,1",,,hd-reviews__cta
+Product lists,Show more knives,Shows 24 more products (8 on phones),(on this page),,,hd-more
+Product lists,Show more screens,Shows 24 more products (8 on phones),(on this page),,,hd-more
+Product lists,Show more shredders,Shows 24 more products (8 on phones),(on this page),,,hd-more
+Product lists,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Granulator knives or screens,,hd-link
+Technical Data tabs,Granulator Screens,Opens the tab,#tech-screens,,,
+Technical Data tabs,Granulator Knives,Opens the tab,#tech-knives,,,
+Technical Data tabs,Tire Recycling,Opens the tab,#tech-tire,,,
+Technical Data tabs,Shop Granulators,Opens the page,https://lagrinding.com/product-category/granulators/,,,
+Technical Data,Previous,Moves the carousel,(on this page),,,
+Technical Data,Next,Moves the carousel,(on this page),,,
+Technical Data: Granulator Screens,Screen Identification Open PDF,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_-_Single_and_No_Flange.pdf,,,gr-id
+Technical Data: Granulator Screens,Screen Identification Open PDF,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_Bar_and_Double_Flange.pdf,,,gr-id
+Technical Data: Granulator Screens,Granulators Request ›,Opens the Granulators Request pop-up,#granulatorsModal,Granulator screens,,tc-technical__link
+Technical Data: Granulator Knives,Shredder Identification Open PDF,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Shredder_ID.pdf,,,gr-id
+Technical Data: Granulator Knives,Pelletizer Identification Open PDF,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Pelletizer_ID.pdf,,,gr-id
+Technical Data: Granulator Knives,Fly Knife Identification Open image,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Fly_Knife_ID.jpg,,,gr-id
+Technical Data: Granulator Knives,Granulators Request ›,Opens the Granulators Request pop-up,#granulatorsModal,Granulator knives,,tc-technical__link
+Technical Data: Tire Recycling,Granulators Request ›,Opens the Granulators Request pop-up,#granulatorsModal,Tire shredder knives,,tc-technical__link
+Find Your Machine,Get A Quote ›,Opens the Granulators Request pop-up,#granulatorsModal,Granulator knives,,tc-technical__link
+Find Your Machine,See Granulators Catalog ›,Opens the page,https://lagrinding.com/product-category/granulators/,,,tc-technical__link
+Find Your Machine,Alsteele Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Alsteele knives,Alsteele,
+Find Your Machine,Baima Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Baima knives,Baima,
+Find Your Machine,Ball & Jewell Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=ball-jewell,,,
+Find Your Machine,Barclay Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=barclay,,,
+Find Your Machine,Beringer Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=beringer,,,
+Find Your Machine,Buss-Condux Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Buss-Condux knives,Buss-Condux,
+Find Your Machine,Columbus Mckinnon Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=columbus-mckinnon,,,
+Find Your Machine,Conair Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=conair,,,
+Find Your Machine,Cresswood Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=cresswood,,,
+Find Your Machine,Cumberland Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=cumberland,,,
+Find Your Machine,Eldan-Rasper Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Eldan-Rasper knives,Eldan-Rasper,
+Find Your Machine,Erema Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=erema,,,
+Find Your Machine,Foremost Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=foremost,,,
+Find Your Machine,Gala Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=gala,,,
+Find Your Machine,Genox Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=genox,,,
+Find Your Machine,Gloucester Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=gloucester,,,
+Find Your Machine,Granutech Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=granutech,,,
+Find Your Machine,Herbold Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=herbold,,,
+Find Your Machine,Marathon Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=marathon,,,
+Find Your Machine,MPG Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=mpg,,,
+Find Your Machine,Nelmor Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=nelmor,,,
+Find Your Machine,P.G. Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,P.G. knives,P.G.,
+Find Your Machine,Polymer Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Polymer knives,Polymer,
+Find Your Machine,Predator Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Predator knives,Predator,
+Find Your Machine,Process Control Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Process Control knives,Process Control,
+Find Your Machine,Pulian Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=pulian,,,
+Find Your Machine,Rapid Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=rapid,,,
+Find Your Machine,Republic Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=republic,,,
+Find Your Machine,Retech Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=retech,,,
+Find Your Machine,Rotogran Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=rotogran,,,
+Find Your Machine,Sprout Waldron Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Sprout Waldron knives,Sprout Waldron,
+Find Your Machine,Starlinger Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=starlinger,,,
+Find Your Machine,Sweed Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=sweed,,,
+Find Your Machine,Tria Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=tria,,,
+Find Your Machine,Triple S Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=triple-s,,,
+Find Your Machine,Vecoplan Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=vecoplan,,,
+Find Your Machine,Weima Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=weima,,,
+Find Your Machine,Wortex Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=wortex,,,
+Find Your Machine,Zerma Shop,Opens the page,https://lagrinding.com/shop/?swoof=1&product_cat=granulators&pa_main-machine-make=zerma,,,
+Banner: Buying in volume?,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,,,
+Banner: Buying in volume?,Shop the Catalog,Opens the page,https://lagrinding.com/product-category/granulators/,,,
+Banner: Buying in volume?,Credit Application,Opens the page in a new tab,https://form.jotform.com/240656874741465,,,
+Banner: Have a question?,Send us a Message,Opens the page,https://lagrinding.com/contact/,,,
+Banner: Have a question?,Granulators Request,Opens the Granulators Request pop-up,#granulatorsModal,,,
+Locations,Learn More,Opens the page,https://lagrinding.com/contact/,,,
+Locations,818-846-9134,Calls,tel:+18188469134,,,
+Locations,623-780-9134,Calls,tel:+16237809134,,,
+Locations,702-835-9099,Calls,tel:+17028359099,,,
+FAQs,Show more,Shows 24 more products (8 on phones),(on this page),,,hd-more

@@ -1,0 +1,13 @@
+# Images reused from lagrinding.com pages
+
+Footer, map and gallery images.
+
+| Preview | File | Used on | Final image | Original |
+|---|---|---|---|---|
+| <img src="footer-credit-jast-media.png" width="80" alt=""> | `footer-credit-jast-media.png` | The page | [final png](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/reused/lagrinding-pages/footer-credit-jast-media.png) | [original](https://lagrinding.com/wp-content/themes/jm-understrap-child/assets/dist/img/jast-media-logo-white.png) |
+| <img src="image002.webp" width="80" alt=""> | `image002.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/reused/lagrinding-pages/image002.webp) | [original](https://lagrinding.com/wp-content/uploads/2026/05/image002.webp) |
+| <img src="lag-bottom01.webp" width="80" alt=""> | `lag-bottom01.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/reused/lagrinding-pages/lag-bottom01.webp) | [original](https://lagrinding.com/wp-content/uploads/2026/05/lag-bottom01.webp) |
+| <img src="lag-bottom02.webp" width="80" alt=""> | `lag-bottom02.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/reused/lagrinding-pages/lag-bottom02.webp) | [original](https://lagrinding.com/wp-content/uploads/2026/05/lag-bottom02.webp) |
+| <img src="lag-bottom04.webp" width="80" alt=""> | `lag-bottom04.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/reused/lagrinding-pages/lag-bottom04.webp) | [original](https://lagrinding.com/wp-content/uploads/2026/05/lag-bottom04.webp) |
+| <img src="lag-bottom05.webp" width="80" alt=""> | `lag-bottom05.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/reused/lagrinding-pages/lag-bottom05.webp) | [original](https://lagrinding.com/wp-content/uploads/2026/05/lag-bottom05.webp) |
+| <img src="map-service.webp" width="80" alt=""> | `map-service.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/reused/lagrinding-pages/map-service.webp) | [original](https://lagrinding.com/wp-content/uploads/2025/12/map-service.webp) |

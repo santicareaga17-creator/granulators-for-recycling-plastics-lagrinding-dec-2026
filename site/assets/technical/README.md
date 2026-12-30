@@ -1,0 +1,11 @@
+# Technical drawings
+
+The identification drawings of the Technical Data tabs. The button above each drawing opens the original file on lagrinding.com.
+
+| Preview | File | Used on | Final image | Original |
+|---|---|---|---|---|
+| <img src="granulator-knife-drawing.webp" width="80" alt=""> | `granulator-knife-drawing.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/technical/granulator-knife-drawing.webp)<br>resized | [original](https://lagrinding.com/wp-content/uploads/2022/07/Fly_Knife_ID.jpg) |
+| <img src="pelletizer-knife-drawing.webp" width="80" alt=""> | `pelletizer-knife-drawing.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/technical/pelletizer-knife-drawing.webp)<br>resized | [original](https://lagrinding.com/wp-content/uploads/2022/07/Pelletizer_ID.jpg) |
+| <img src="screen-drawing-bar-and-double-flange.webp" width="80" alt=""> | `screen-drawing-bar-and-double-flange.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/technical/screen-drawing-bar-and-double-flange.webp)<br>drawing taken from the PDF | [original](https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_Bar_and_Double_Flange.pdf) |
+| <img src="screen-drawing-single-and-no-flange.webp" width="80" alt=""> | `screen-drawing-single-and-no-flange.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/technical/screen-drawing-single-and-no-flange.webp)<br>drawing taken from the PDF | [original](https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_-_Single_and_No_Flange.pdf) |
+| <img src="shredder-knife-drawing.webp" width="80" alt=""> | `shredder-knife-drawing.webp` | The page | [final webp](https://raw.githubusercontent.com/santicareaga17-creator/granulators-for-recycling-plastics-lagrinding-dec-2026/main/site/assets/technical/shredder-knife-drawing.webp)<br>resized | [original](https://lagrinding.com/wp-content/uploads/2022/07/Shredder_ID.jpg) |

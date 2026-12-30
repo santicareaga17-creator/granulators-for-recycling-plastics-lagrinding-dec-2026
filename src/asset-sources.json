@@ -1,0 +1,206 @@
+{
+ "/assets/home-banners/contact/tires.jpg": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/05/lag-recycling-bottom-bg.jpg",
+  "edit": ""
+ },
+ "/assets/home-banners/express-delivery/granulator-screen.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/08/GA171245.jpg",
+  "edit": "background removed, edges and holes cleaned"
+ },
+ "/assets/home-banners/help-banners/not-sure-which-part-fits.webp": {
+  "source": "L.A. Grinding homepage",
+  "edit": "from the homepage services block"
+ },
+ "/assets/home-banners/hero/granulators-desktop.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/05/LA-Grinding-header.webp",
+  "edit": ""
+ },
+ "/assets/home-banners/hero/granulators-mobile.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/05/LA-Grinding-header-mobile.webp",
+  "edit": ""
+ },
+ "/assets/home-banners/hero/granulators-tablet.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/05/LA-Grinding-header-tablet.webp",
+  "edit": ""
+ },
+ "/assets/home-banners/promo-carousel/bulk-orders-background.jpg": {
+  "source": "L.A. Grinding homepage",
+  "edit": "cropped from the metal plate of the homepage hero"
+ },
+ "/assets/home-banners/promo-carousel/express-delivery-knives.webp": {
+  "source": "L.A. Grinding homepage",
+  "edit": "from the homepage category card"
+ },
+ "/assets/home-banners/promo-carousel/flat-cutter-back.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/08/GK071937.jpg",
+  "edit": "right half, background removed"
+ },
+ "/assets/home-banners/promo-carousel/flat-cutter-front.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/08/GK071937.jpg",
+  "edit": "left half, background removed"
+ },
+ "/assets/home-banners/promo-carousel/visit-us-burbank-desktop.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/10/lag-slide-06.webp",
+  "edit": "cropped, background smoothed"
+ },
+ "/assets/home-banners/promo-carousel/visit-us-burbank-mobile.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/10/lag-slide-06.webp",
+  "edit": "portrait crop"
+ },
+ "/assets/home-banners/promo-carousel/visit-us-phoenix-desktop.webp": {
+  "source": "L.A. Grinding homepage",
+  "edit": "\"Visit Us!\" slide, cropped, background smoothed"
+ },
+ "/assets/home-banners/promo-carousel/visit-us-phoenix-mobile.webp": {
+  "source": "L.A. Grinding homepage",
+  "edit": "\"Visit Us!\" slide, portrait crop"
+ },
+ "/assets/icons-and-ui/flaticons/favicon-100x100.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/01/favicon-100x100.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-construction.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-construction-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-corrugated.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-corrugated-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-food.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-food-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-icerink.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-icerink-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-metal.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-metal-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-plastic.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-plastic-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-printing.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-printing-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-recycling.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-recycling-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-treecare.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-treecare-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/flaticons/menu-woodworking.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-menu-woodworking-icon.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/support/flag-us.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/10/lag-flag-us.png",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/support/google-g.svg": {
+  "source": "https://cdn.trustindex.io/assets/platform/Google/icon.svg",
+  "edit": ""
+ },
+ "/assets/icons-and-ui/support/saw-blade-orange.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lagrinding-blade-orange-icon.png",
+  "edit": ""
+ },
+ "/assets/logos/arizona-grinding-logo-black.png": {
+  "source": "L.A. Grinding homepage",
+  "edit": ""
+ },
+ "/assets/logos/arizona-grinding-logo-white.png": {
+  "source": "L.A. Grinding homepage",
+  "edit": ""
+ },
+ "/assets/logos/la-grinding-and-arizona-grinding-white-300w.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/12/logo-la-arizona-grinding-300x100.webp",
+  "edit": ""
+ },
+ "/assets/logos/la-grinding-and-arizona-grinding-white.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/12/logo-la-arizona-grinding.webp",
+  "edit": ""
+ },
+ "/assets/logos/la-grinding-logo-white.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/02/ftr-logo.png",
+  "edit": ""
+ },
+ "/assets/products/category-cards/custom-knives.jpg": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-service-granulators.webp",
+  "edit": "converted to JPG"
+ },
+ "/assets/products/category-cards/granulator-knives.jpg": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/03/lag-granulator.jpeg",
+  "edit": ""
+ },
+ "/assets/products/category-cards/sharpening.jpg": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/09/lag-service-sharpening.webp",
+  "edit": "converted to JPG"
+ },
+ "/assets/products/industry-cards/plastic.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/06/AdobeStock_84883577-scaled.jpeg",
+  "edit": "cropped, darkened, navy corners added"
+ },
+ "/assets/products/industry-cards/recycling.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/10/lag-product-car-recycling.png",
+  "edit": "cropped, darkened"
+ },
+ "/assets/products/industry-cards/tires.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/05/lag-recycling-bottom-bg.jpg",
+  "edit": "cropped, turned from blue to black and white"
+ },
+ "/assets/reused/lagrinding-pages/footer-credit-jast-media.png": {
+  "source": "https://lagrinding.com/wp-content/themes/jm-understrap-child/assets/dist/img/jast-media-logo-white.png",
+  "edit": ""
+ },
+ "/assets/reused/lagrinding-pages/image002.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/05/image002.webp",
+  "edit": ""
+ },
+ "/assets/reused/lagrinding-pages/lag-bottom01.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/05/lag-bottom01.webp",
+  "edit": ""
+ },
+ "/assets/reused/lagrinding-pages/lag-bottom02.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/05/lag-bottom02.webp",
+  "edit": ""
+ },
+ "/assets/reused/lagrinding-pages/lag-bottom04.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/05/lag-bottom04.webp",
+  "edit": ""
+ },
+ "/assets/reused/lagrinding-pages/lag-bottom05.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2026/05/lag-bottom05.webp",
+  "edit": ""
+ },
+ "/assets/reused/lagrinding-pages/map-service.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/12/map-service.webp",
+  "edit": ""
+ },
+ "/assets/technical/granulator-knife-drawing.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/07/Fly_Knife_ID.jpg",
+  "edit": "resized"
+ },
+ "/assets/technical/pelletizer-knife-drawing.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/07/Pelletizer_ID.jpg",
+  "edit": "resized"
+ },
+ "/assets/technical/screen-drawing-bar-and-double-flange.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_Bar_and_Double_Flange.pdf",
+  "edit": "drawing taken from the PDF"
+ },
+ "/assets/technical/screen-drawing-single-and-no-flange.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_-_Single_and_No_Flange.pdf",
+  "edit": "drawing taken from the PDF"
+ },
+ "/assets/technical/shredder-knife-drawing.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/07/Shredder_ID.jpg",
+  "edit": "resized"
+ }
+}
