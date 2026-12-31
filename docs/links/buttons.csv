@@ -42,21 +42,21 @@ Shop Parts by Brand,Nelmor (card),Filters the product list on this page: Compati
 Shop Parts by Brand,Rapid (card),Filters the product list on this page: Compatible Machine = Rapid,#products,,,hd-c
 Shop Parts by Brand,Herbold (card),Filters the product list on this page: Compatible Machine = Herbold,#products,,,hd-c
 "Knives, Screens & Services",Granulator Knives (card),Filters the product list on this page: Categories = Rotor Knives or Bed Knives,#products,,,
-"Knives, Screens & Services",Technical Data (Granulator Knives technical data),Opens the Granulator Knives tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Technical Data (Granulator Knives technical data),Shows Granulator Knives in Technical Data,#technical,,,hd-tech
 "Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Granulator Knives,,hd-btn
 "Knives, Screens & Services",Granulator Screens (card),Filters the product list on this page: Categories = Screens,#products,,,
-"Knives, Screens & Services",Technical Data (Granulator Screens technical data),Opens the Granulator Screens tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Technical Data (Granulator Screens technical data),Shows Granulator Screens in Technical Data,#technical,,,hd-tech
 "Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Granulator Screens,,hd-btn
 "Knives, Screens & Services",Tire Recycling (card),Filters the product list on this page: Categories = Tire Shredder Knives,#products,,,
-"Knives, Screens & Services",Technical Data (Tire Recycling technical data),Opens the Tire Recycling tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Technical Data (Tire Recycling technical data),Shows Tire Recycling in Technical Data,#technical,,,hd-tech
 "Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Tire Recycling,,hd-btn
 "Knives, Screens & Services",Shop Granulators (card),Opens the page,https://lagrinding.com/product-category/granulators/,,,
 "Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Shop Granulators,,hd-btn
 "Knives, Screens & Services",Pelletizer Knives (card),Filters the product list on this page: Categories = Pelletizer Knives,#products,,,
-"Knives, Screens & Services",Technical Data (Pelletizer Knives technical data),Opens the Granulator Knives tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Technical Data (Pelletizer Knives technical data),Shows Pelletizer Knives in Technical Data,#technical,,,hd-tech
 "Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Pelletizer Knives,,hd-btn
 "Knives, Screens & Services",Shredder Knives (card),Filters the product list on this page: Categories = Crown Shredders or Flat Cutters,#products,,,
-"Knives, Screens & Services",Technical Data (Shredder Knives technical data),Opens the Granulator Knives tab of Technical Data,#technical,,,hd-tech
+"Knives, Screens & Services",Technical Data (Shredder Knives technical data),Shows Shredder Knives in Technical Data,#technical,,,hd-tech
 "Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Shredder Knives,,hd-btn
 "Knives, Screens & Services",Sharpening (card),Opens the page,https://lagrinding.com/sharpening/,,,
 "Knives, Screens & Services",Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Sharpening,,hd-btn
@@ -84,20 +84,38 @@ Product lists,Show more knives,Shows 24 more products (8 on phones),(on this pag
 Product lists,Show more screens,Shows 24 more products (8 on phones),(on this page),,,hd-more
 Product lists,Show more shredders,Shows 24 more products (8 on phones),(on this page),,,hd-more
 Product lists,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Granulator knives or screens,,hd-link
-Technical Data tabs,Granulator Screens,Opens the tab,#tech-screens,,,
-Technical Data tabs,Granulator Knives,Opens the tab,#tech-knives,,,
-Technical Data tabs,Tire Recycling,Opens the tab,#tech-tire,,,
-Technical Data tabs,Shop Granulators,Opens the page,https://lagrinding.com/product-category/granulators/,,,
+Technical Data,Granulator Screens,Shows Granulator Screens,(on this page),,,
+Technical Data,Granulator Knives,Shows Granulator Knives,(on this page),,,
+Technical Data,Pelletizer Knives,Shows Pelletizer Knives,(on this page),,,
+Technical Data,Shredder Knives,Shows Shredder Knives,(on this page),,,
+Technical Data,Tire Recycling,Shows Tire Recycling,(on this page),,,
 Technical Data,Previous,Moves the carousel,(on this page),,,
 Technical Data,Next,Moves the carousel,(on this page),,,
-Technical Data: Granulator Screens,Screen Identification Open PDF,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_-_Single_and_No_Flange.pdf,,,gr-id
-Technical Data: Granulator Screens,Screen Identification Open PDF,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_Bar_and_Double_Flange.pdf,,,gr-id
-Technical Data: Granulator Screens,Granulators Request ›,Opens the Granulators Request pop-up,#granulatorsModal,Granulator screens,,tc-technical__link
-Technical Data: Granulator Knives,Shredder Identification Open PDF,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Shredder_ID.pdf,,,gr-id
-Technical Data: Granulator Knives,Pelletizer Identification Open PDF,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Pelletizer_ID.pdf,,,gr-id
-Technical Data: Granulator Knives,Fly Knife Identification Open image,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Fly_Knife_ID.jpg,,,gr-id
-Technical Data: Granulator Knives,Granulators Request ›,Opens the Granulators Request pop-up,#granulatorsModal,Granulator knives,,tc-technical__link
-Technical Data: Tire Recycling,Granulators Request ›,Opens the Granulators Request pop-up,#granulatorsModal,Tire shredder knives,,tc-technical__link
+Technical Data: Granulator Screens,View models 27,Shows or hides the table of models,(on this page),,,td-open
+Technical Data: Granulator Screens,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Granulator Screens,,td-pill
+Technical Data: Granulator Screens,Schedule Pickup,Opens the Schedule Pickup pop-up,#pickupModal,,,td-pill td-pill--line
+Technical Data: Granulator Screens,Single & No Flange Screens ID Sheet,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_-_Single_and_No_Flange.pdf,,,td-link
+Technical Data: Granulator Screens,Bar & Double Flange Screens ID Sheet,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_Bar_and_Double_Flange.pdf,,,td-link
+Technical Data: Granulator Screens,Show more,Shows 8 more models (4 on phones),(on this page),,,hd-more
+Technical Data: Granulator Knives,View models 191,Shows or hides the table of models,(on this page),,,td-open
+Technical Data: Granulator Knives,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Granulator Knives,,td-pill
+Technical Data: Granulator Knives,Schedule Pickup,Opens the Schedule Pickup pop-up,#pickupModal,,,td-pill td-pill--line
+Technical Data: Granulator Knives,Fly Knives ID Sheet,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Fly_Knife_ID.jpg,,,td-link
+Technical Data: Granulator Knives,Show more,Shows 8 more models (4 on phones),(on this page),,,hd-more
+Technical Data: Pelletizer Knives,View models 8,Shows or hides the table of models,(on this page),,,td-open
+Technical Data: Pelletizer Knives,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Pelletizer Knives,,td-pill
+Technical Data: Pelletizer Knives,Schedule Pickup,Opens the Schedule Pickup pop-up,#pickupModal,,,td-pill td-pill--line
+Technical Data: Pelletizer Knives,Pelletizer Knives ID Sheet,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Pelletizer_ID.pdf,,,td-link
+Technical Data: Pelletizer Knives,Show more,Shows 8 more models (4 on phones),(on this page),,,hd-more
+Technical Data: Shredder Knives,View models 13,Shows or hides the table of models,(on this page),,,td-open
+Technical Data: Shredder Knives,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Shredder Knives,,td-pill
+Technical Data: Shredder Knives,Schedule Pickup,Opens the Schedule Pickup pop-up,#pickupModal,,,td-pill td-pill--line
+Technical Data: Shredder Knives,Shredder Knives ID Sheet,Opens the page in a new tab,https://lagrinding.com/wp-content/uploads/2022/07/Shredder_ID.pdf,,,td-link
+Technical Data: Shredder Knives,Show more,Shows 8 more models (4 on phones),(on this page),,,hd-more
+Technical Data: Tire Recycling,View models 4,Shows or hides the table of models,(on this page),,,td-open
+Technical Data: Tire Recycling,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Tire Recycling,,td-pill
+Technical Data: Tire Recycling,Schedule Pickup,Opens the Schedule Pickup pop-up,#pickupModal,,,td-pill td-pill--line
+Technical Data,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Help finding a part,,td-pill
 Find Your Machine,Get A Quote ›,Opens the Granulators Request pop-up,#granulatorsModal,Granulator knives,,tc-technical__link
 Find Your Machine,See Granulators Catalog ›,Opens the page,https://lagrinding.com/product-category/granulators/,,,tc-technical__link
 Find Your Machine,Alsteele Get a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Alsteele knives,Alsteele,

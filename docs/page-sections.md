@@ -17,7 +17,7 @@ The [page](https://la-grinding-granulators.vercel.app/granulators-for-recycling-
 | Shop by Category | `kinds` | `.hd-c--s` | [products](../site/assets/products/) |
 | Reviews | `REVIEWS`, `review()` | `.hd-rev` | [support](../site/assets/icons-and-ui/support/) |
 | All Granulator Knives, All Screens, All Shredders | `SECTIONS`, `section()`, `card()` | `.hd-list`, `.hd-p` | [products](../site/assets/products/) |
-| Technical Data | `TABS`, `ident()`, `sheet()` | `.gr-technical`, `.gr-ident` | [technical](../site/assets/technical/) |
+| Technical Data | `FAMILIES`, `family()`, `models()`, `drawing()` | `.gr-technical`, `.td-*` | [technical](../site/assets/technical/), [pieces](../site/assets/products/pieces/) |
 | Find Your Machine | `machines`, `maker()` | `.hd-knives` | - |
 | Have a question? | `CONTACT` | `.gr-contact` | [contact](../site/assets/home-banners/contact/) |
 | FAQs | `FAQ`, `src/faq.json` | `.gr-faq` | - |
@@ -27,7 +27,7 @@ The Granulators Request pop-up is `src/granulators-form.html`.
 
 ## On phones
 
-- Shop by Industry and Technical Data are swipe carousels.
+- Shop by Industry is a swipe carousel. So is Technical Data, on phones and on computers.
 - Each product list shows 8 products or less, then **Show more**.
 - The left menu opens from the **Categories & Filters** button.
 

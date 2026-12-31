@@ -93,21 +93,21 @@ Elsewhere: [product cards](products.md) · [left menu](left-menu.md) · [header 
 | Button | What it does | Already written in the form |
 |---|---|---|
 | **Granulator Knives (card)** | Shows only these products: Categories = Rotor Knives or Bed Knives |  |
-| **Technical Data (Granulator Knives technical data)** | Opens the Granulator Knives tab of Technical Data |  |
+| **Technical Data (Granulator Knives technical data)** | Shows Granulator Knives in Technical Data |  |
 | **Request a Quote** | Opens the Granulators Request pop-up | Granulator Knives |
 | **Granulator Screens (card)** | Shows only these products: Categories = Screens |  |
-| **Technical Data (Granulator Screens technical data)** | Opens the Granulator Screens tab of Technical Data |  |
+| **Technical Data (Granulator Screens technical data)** | Shows Granulator Screens in Technical Data |  |
 | **Request a Quote** | Opens the Granulators Request pop-up | Granulator Screens |
 | **Tire Recycling (card)** | Shows only these products: Categories = Tire Shredder Knives |  |
-| **Technical Data (Tire Recycling technical data)** | Opens the Tire Recycling tab of Technical Data |  |
+| **Technical Data (Tire Recycling technical data)** | Shows Tire Recycling in Technical Data |  |
 | **Request a Quote** | Opens the Granulators Request pop-up | Tire Recycling |
 | **Shop Granulators (card)** | Opens [shop: granulators](https://lagrinding.com/product-category/granulators/) |  |
 | **Request a Quote** | Opens the Granulators Request pop-up | Shop Granulators |
 | **Pelletizer Knives (card)** | Shows only these products: Categories = Pelletizer Knives |  |
-| **Technical Data (Pelletizer Knives technical data)** | Opens the Granulator Knives tab of Technical Data |  |
+| **Technical Data (Pelletizer Knives technical data)** | Shows Pelletizer Knives in Technical Data |  |
 | **Request a Quote** | Opens the Granulators Request pop-up | Pelletizer Knives |
 | **Shredder Knives (card)** | Shows only these products: Categories = Crown Shredders or Flat Cutters |  |
-| **Technical Data (Shredder Knives technical data)** | Opens the Granulator Knives tab of Technical Data |  |
+| **Technical Data (Shredder Knives technical data)** | Shows Shredder Knives in Technical Data |  |
 | **Request a Quote** | Opens the Granulators Request pop-up | Shredder Knives |
 | **Sharpening (card)** | Opens [lagrinding.com/sharpening](https://lagrinding.com/sharpening/) |  |
 | **Request a Quote** | Opens the Granulators Request pop-up | Sharpening |
@@ -151,44 +151,67 @@ Elsewhere: [product cards](products.md) · [left menu](left-menu.md) · [header 
 | **Show more shredders** | Shows 24 more products (8 on phones) |  |
 | **Request a Quote** | Opens the Granulators Request pop-up | Granulator knives or screens |
 
-### Technical Data tabs
-
-| Button | What it does |
-|---|---|
-| **Granulator Screens** | Opens the tab |
-| **Granulator Knives** | Opens the tab |
-| **Tire Recycling** | Opens the tab |
-| **Shop Granulators** | Opens [shop: granulators](https://lagrinding.com/product-category/granulators/) |
-
 ### Technical Data
 
-| Button | What it does |
-|---|---|
-| **Previous** | Moves the carousel |
-| **Next** | Moves the carousel |
+| Button | What it does | Already written in the form |
+|---|---|---|
+| **Granulator Screens** | Shows Granulator Screens |  |
+| **Granulator Knives** | Shows Granulator Knives |  |
+| **Pelletizer Knives** | Shows Pelletizer Knives |  |
+| **Shredder Knives** | Shows Shredder Knives |  |
+| **Tire Recycling** | Shows Tire Recycling |  |
+| **Previous** | Moves the carousel |  |
+| **Next** | Moves the carousel |  |
+| **Request a Quote** | Opens the Granulators Request pop-up | Help finding a part |
 
 ### Technical Data: Granulator Screens
 
 | Button | What it does | Already written in the form |
 |---|---|---|
-| **Screen Identification Open PDF** | Opens [lagrinding.com/wp-content/uploads/2022/07/Screen_ID_-_Single_and_No_Flange.pdf](https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_-_Single_and_No_Flange.pdf), new tab |  |
-| **Screen Identification Open PDF** | Opens [lagrinding.com/wp-content/uploads/2022/07/Screen_ID_Bar_and_Double_Flange.pdf](https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_Bar_and_Double_Flange.pdf), new tab |  |
-| **Granulators Request ›** | Opens the Granulators Request pop-up | Granulator screens |
+| **View models 27** | Shows or hides the table of models |  |
+| **Request a Quote** | Opens the Granulators Request pop-up | Granulator Screens |
+| **Schedule Pickup** | Opens the Schedule Pickup pop-up |  |
+| **Single &amp; No Flange Screens ID Sheet** | Opens [lagrinding.com/wp-content/uploads/2022/07/Screen_ID_-_Single_and_No_Flange.pdf](https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_-_Single_and_No_Flange.pdf), new tab |  |
+| **Bar &amp; Double Flange Screens ID Sheet** | Opens [lagrinding.com/wp-content/uploads/2022/07/Screen_ID_Bar_and_Double_Flange.pdf](https://lagrinding.com/wp-content/uploads/2022/07/Screen_ID_Bar_and_Double_Flange.pdf), new tab |  |
+| **Show more** | Shows 8 more models (4 on phones) |  |
 
 ### Technical Data: Granulator Knives
 
 | Button | What it does | Already written in the form |
 |---|---|---|
-| **Shredder Identification Open PDF** | Opens [lagrinding.com/wp-content/uploads/2022/07/Shredder_ID.pdf](https://lagrinding.com/wp-content/uploads/2022/07/Shredder_ID.pdf), new tab |  |
-| **Pelletizer Identification Open PDF** | Opens [lagrinding.com/wp-content/uploads/2022/07/Pelletizer_ID.pdf](https://lagrinding.com/wp-content/uploads/2022/07/Pelletizer_ID.pdf), new tab |  |
-| **Fly Knife Identification Open image** | Opens [lagrinding.com/wp-content/uploads/2022/07/Fly_Knife_ID.jpg](https://lagrinding.com/wp-content/uploads/2022/07/Fly_Knife_ID.jpg), new tab |  |
-| **Granulators Request ›** | Opens the Granulators Request pop-up | Granulator knives |
+| **View models 191** | Shows or hides the table of models |  |
+| **Request a Quote** | Opens the Granulators Request pop-up | Granulator Knives |
+| **Schedule Pickup** | Opens the Schedule Pickup pop-up |  |
+| **Fly Knives ID Sheet** | Opens [lagrinding.com/wp-content/uploads/2022/07/Fly_Knife_ID.jpg](https://lagrinding.com/wp-content/uploads/2022/07/Fly_Knife_ID.jpg), new tab |  |
+| **Show more** | Shows 8 more models (4 on phones) |  |
+
+### Technical Data: Pelletizer Knives
+
+| Button | What it does | Already written in the form |
+|---|---|---|
+| **View models 8** | Shows or hides the table of models |  |
+| **Request a Quote** | Opens the Granulators Request pop-up | Pelletizer Knives |
+| **Schedule Pickup** | Opens the Schedule Pickup pop-up |  |
+| **Pelletizer Knives ID Sheet** | Opens [lagrinding.com/wp-content/uploads/2022/07/Pelletizer_ID.pdf](https://lagrinding.com/wp-content/uploads/2022/07/Pelletizer_ID.pdf), new tab |  |
+| **Show more** | Shows 8 more models (4 on phones) |  |
+
+### Technical Data: Shredder Knives
+
+| Button | What it does | Already written in the form |
+|---|---|---|
+| **View models 13** | Shows or hides the table of models |  |
+| **Request a Quote** | Opens the Granulators Request pop-up | Shredder Knives |
+| **Schedule Pickup** | Opens the Schedule Pickup pop-up |  |
+| **Shredder Knives ID Sheet** | Opens [lagrinding.com/wp-content/uploads/2022/07/Shredder_ID.pdf](https://lagrinding.com/wp-content/uploads/2022/07/Shredder_ID.pdf), new tab |  |
+| **Show more** | Shows 8 more models (4 on phones) |  |
 
 ### Technical Data: Tire Recycling
 
 | Button | What it does | Already written in the form |
 |---|---|---|
-| **Granulators Request ›** | Opens the Granulators Request pop-up | Tire shredder knives |
+| **View models 4** | Shows or hides the table of models |  |
+| **Request a Quote** | Opens the Granulators Request pop-up | Tire Recycling |
+| **Schedule Pickup** | Opens the Schedule Pickup pop-up |  |
 
 ### Find Your Machine
 

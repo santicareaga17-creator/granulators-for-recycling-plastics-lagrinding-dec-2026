@@ -21,7 +21,7 @@ VOID = {'img', 'br', 'input', 'meta', 'link', 'source', 'hr'}
 AREAS = [('modal', 'Pop-ups'), ('offcanvas', 'Slide-out main menu'), ('tc-header__mobile-utility', 'Header, phones'), ('tc-header__mobile-actions', 'Header, phones'), ('tc-header__mobile-menu', 'Header, phones'),
          ('tc-header__mobile-searchbar', 'Header, phones'), ('tc-header__mega-menu', 'Header, Services and Shop All menus'), ('tc-header__search-wrap', 'Header search'), ('tc-header', 'Header, desktop'),
          ('tc-hero', 'Hero banner'), ('hd-express', 'Express Delivery bar'), ('hd-oem', 'OEM Compatible strip'), ('hd-ask', 'Banner: Not sure which part fits?'), ('hd-promo', 'Offers carousel'), ('hd-side', 'Left menu'),
-         ('hd-p', 'Product card'), ('hd-reviews', 'Reviews'), ('hd-list', 'Product lists'), ('hd-lists', 'Product lists'), ('gr-ind', 'Shop by Industry'), ('hd-knives', 'Find Your Machine'), ('hd-tabs', 'Technical Data tabs'), ('gr-swipe', 'Technical Data'),
+         ('hd-p', 'Product card'), ('hd-reviews', 'Reviews'), ('hd-list', 'Product lists'), ('hd-lists', 'Product lists'), ('gr-ind', 'Shop by Industry'), ('hd-knives', 'Find Your Machine'), ('gr-technical', 'Technical Data'),
          ('lag-volume-cta', 'Banner: Buying in volume?'), ('lag-service-locations', 'Locations'), ('gr-contact', 'Banner: Have a question?'), ('gr-faq', 'FAQs'), ('ftr-bottom', 'Footer'), ('wrapper', 'Footer')]
 class Reader(HTMLParser):
     def __init__(self):
@@ -31,8 +31,9 @@ class Reader(HTMLParser):
         if tag in ('h2', 'h3'): self.h = ''
         if tag in ('a', 'button') or tag == 'input' and a.get('type') == 'submit':
             classes = {c for s in self.stack for c in s[1]}
+            if 'td-table' in classes: return      # the 243 models: docs/links/products.md has them
             area = next((n for c, n in AREAS if c in classes), None)
-            it = {'tag': tag, 'text': a.get('value', ''), 'area': area or self.head or 'Top of page', 'pane': next((s[2] for s in self.stack if 'tab-pane' in s[1]), ''), **{k: a.get(k, '') for k in ('href', 'class', 'aria-label', 'target')},
+            it = {'tag': tag, 'text': a.get('value', ''), 'area': area or self.head or 'Top of page', 'pane': self.head if 'td-fam' in classes else '', **{k: a.get(k, '') for k in ('href', 'class', 'aria-label', 'target')},
                   **{k: v for k, v in a.items() if k.startswith('data-')}}
             self.items.append(it)
             if tag != 'input': self.cur = it
@@ -51,7 +52,7 @@ class Reader(HTMLParser):
 def read():
     r = Reader(); r.feed(HTML); return r.items
 
-TABS = {'tech-screens': 'Granulator Screens', 'tech-knives': 'Granulator Knives', 'tech-tire': 'Tire Recycling'}
+FAMS = dict(re.findall(r'data-fam="([^"]+)".*?<span>(.*?)</span>', HTML))
 def action(i):
     """(what it does, where it goes)"""
     h, s = i['href'], i.get('data-set', '')
@@ -59,8 +60,9 @@ def action(i):
     if i.get('data-target') == '#granulatorsModal': return 'Opens the Granulators Request pop-up', '#granulatorsModal'
     if i.get('data-target') == '#pickupModal': return 'Opens the Schedule Pickup pop-up', '#pickupModal'
     if s: return f'Filters the product list on this page: {FILTERS[s[0]]} = {s[2:].replace("|", " or ")}', '#products'
-    if i.get('data-tab'): return f'Opens the {TABS["tech-" + i["data-tab"]]} tab of Technical Data', '#technical'
-    if i.get('data-toggle') == 'pill': return 'Opens the tab', h
+    if i.get('data-tab'): return f'Shows {FAMS[i["data-tab"]]} in Technical Data', '#technical'
+    if i.get('data-fam'): return f'Shows {FAMS[i["data-fam"]]}', '(on this page)'
+    if i['class'] == 'td-open': return 'Shows or hides the table of models', '(on this page)'
     if i.get('data-toggle') == 'dropdown': return 'Opens the submenu', '(on this page)'
     if h == '#products': return 'Scrolls to the product list', h
     if h.startswith('#'): return 'Jumps to a part of this page', h
@@ -69,6 +71,7 @@ def action(i):
     c, l = i['class'], (i['aria-label'] + ' ' + i['text']).lower()
     if 'data-dismiss' in i or 'close' in l: return 'Closes the panel', '(on this page)'
     if 'previous' in l or 'next' in l: return 'Moves the carousel', '(on this page)'
+    if 'hd-more' in c and i['pane']: return 'Shows 8 more models (4 on phones)', '(on this page)'
     if 'hd-more' in c: return 'Shows 24 more products (8 on phones)', '(on this page)'
     if 'hd-side__open' in c: return 'Opens the left menu as a drawer (phones)', '(on this page)'
     if 'search' in l: return 'Searches the shop', 'https://lagrinding.com/?s=...&post_type=product'
@@ -102,9 +105,11 @@ SHELL = {'Pop-ups', 'Slide-out main menu', 'Footer'} | {n for _, n in AREAS if n
 rows, shell, seen = [], [], set()
 for i in read():
     if i['area'] in ('Left menu', 'Product card') or label(i) == 'Skip to content': continue
+    if i['class'] == 'td-open': models = int(sq(i['text']).split()[-1])
+    if i['pane'] and 'hd-more' in i['class'] and models <= 4: continue      # never shown: every model already fits
     what, to = action(i)
-    area = 'Technical Data: ' + TABS[i['pane']] if i['pane'] else i['area']
-    row = (area, label(i), what, to, i.get('data-item', ''), i.get('data-machine', ''), ' '.join(c for c in i['class'].split() if c.startswith(('hd-', 'tc-', 'gr-'))))
+    area = 'Technical Data: ' + i['pane'] if i['pane'] else i['area']
+    row = (area, label(i), what, to, i.get('data-item', ''), i.get('data-machine', ''), ' '.join(c for c in i['class'].split() if c.startswith(('hd-', 'tc-', 'gr-', 'td-'))))
     if row in seen: continue
     seen.add(row)
     if i['area'] in SHELL: shell.append(row[:4])
@@ -157,10 +162,10 @@ TITLES = {'home-banners': ('Home banners', 'Everything the big banners use, one 
  'home-banners/express-delivery': ('Express Delivery bar', 'The gray "Express Delivery 2-Day" bar under the hero.'), 'home-banners/promo-carousel': ('Offers carousel', 'The four slides: Order in bulk, Order now get it faster, Visit us Burbank, Visit us Phoenix.'),
  'home-banners/help-banners': ('Help banner', '"Not sure which part fits?".'), 'home-banners/contact': ('Contact banner', '"Have a question? Contact us today!".'),
  'logos': ('Logos', 'The two companies: **L.A. Grinding** and **Arizona Grinding**. The white files are for dark backgrounds, so they look empty on a white page: see the [preview on navy](../../../docs/screenshots/logos.png).\n\nMachine makers (Cumberland, Nelmor, Rapid...) are always written as **text**. Their logos may not be used.'),
- 'icons-and-ui': ('Icons, support graphics and buttons', 'Small interface pieces.'), 'icons-and-ui/flaticons': ('Flat icons', 'Header menu icons (one per industry, transparent PNG) and the browser tab icon. The icons of the FAQs and Plastics Applications are Font Awesome, from the site theme.'),
+ 'icons-and-ui': ('Icons, support graphics and buttons', 'Small interface pieces.'), 'icons-and-ui/flaticons': ('Flat icons', 'Header menu icons (one per industry, transparent PNG) and the browser tab icon. The icons of the FAQs are Font Awesome, from the site theme.'),
  'icons-and-ui/support': ('Support graphics', 'The saw blade on the cards is orange; CSS turns it gray until hover.'), 'products': ('Product photos by category', 'One folder per shop category.'),
- 'products/category-cards': ('Category card photos', 'Photos of the "Knives, Screens & Services" cards that are not a single product.'), 'products/industry-cards': ('Industry photos', 'The two "Shop by Industry" cards, and the tires of the Tire Recycling tab.'),
- 'technical': ('Technical drawings', 'The identification drawings of the Technical Data tabs. The button above each drawing opens the original file on lagrinding.com.'),
+ 'products/category-cards': ('Category card photos', 'Photos of the "Knives, Screens & Services" cards that are not a single product.'), 'products/industry-cards': ('Industry photos', 'The two "Shop by Industry" cards, and the tires of Tire Recycling in Technical Data.'), 'products/pieces': ('Technical Data buttons', 'The cut-out piece on each button of Technical Data.'),
+ 'technical': ('Technical drawings', 'The identification drawings of Technical Data. The link under each drawing opens the original file on lagrinding.com.'),
  'reused': ('Reused from existing pages', 'Files from lagrinding.com, **unchanged**. Do not edit them. Our styles are in `../css/granulators.css`.'),
  'reused/lagrinding-pages': ('Images reused from lagrinding.com pages', 'Footer, map and gallery images.')}
 by_img = collections.defaultdict(list)

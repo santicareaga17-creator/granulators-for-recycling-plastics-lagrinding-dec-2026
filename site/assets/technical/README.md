@@ -1,6 +1,6 @@
 # Technical drawings
 
-The identification drawings of the Technical Data tabs. The button above each drawing opens the original file on lagrinding.com.
+The identification drawings of Technical Data. The link under each drawing opens the original file on lagrinding.com.
 
 | Preview | File | Used on | Final image | Original |
 |---|---|---|---|---|

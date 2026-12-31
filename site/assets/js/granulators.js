@@ -67,29 +67,52 @@
     row.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true }); addEventListener('resize', upd); upd();
   });
 
-  /* ---- Technical Data on phones: swiping changes the tab, a tab slides to its pane, and the height follows the pane ---- */
-  var tech = $('.gr-swipe .hd-row');
-  if (tech) {
-    var panes = $$('.tab-pane', tech), small = matchMedia('(max-width:767.98px)'), now = 0, settle;
-    var fit = function () { tech.style.height = small.matches ? panes[now].offsetHeight + 'px' : ''; };
-    jQuery('#technical [data-toggle="pill"]').on('show.bs.tab', function () {
-      now = panes.indexOf($(this.getAttribute('href'))); fit();
-      if (small.matches) tech.scrollTo({ left: panes[now].offsetLeft - panes[0].offsetLeft, behavior: 'smooth' });
-    });
-    tech.addEventListener('scroll', function () {
-      clearTimeout(settle);
-      settle = setTimeout(function () {
-        var i = Math.round(tech.scrollLeft / (panes[1].offsetLeft - panes[0].offsetLeft));
-        if (!small.matches || i === now) return;
-        jQuery('#' + panes[i].getAttribute('aria-labelledby')).tab('show');
-        if (tech.getBoundingClientRect().top < 0) $('#technical').scrollIntoView();   // the new pane may be shorter: start it from the top
-      }, 120);
-    }, { passive: true });
-    var watch = new ResizeObserver(fit); panes.forEach(function (p) { watch.observe(p); });
+  /* ---- Technical Data: one product family at a time; its models open with a button and show 8 (phones 4), then Show more ---- */
+  var fams = $$('.td-fam'), navs = $$('.td-nav button'), cur = 0, few = matchMedia('(max-width:767.98px)').matches ? 4 : 8;
+  function slide(n) {
+    cur = n;
+    fams.forEach(function (f, i) { f.hidden = i !== n; });
+    navs.forEach(function (b, i) { b.classList.toggle('is-on', i === n); b.setAttribute('aria-pressed', i === n); });
+    navs[n].parentNode.scrollLeft = navs[n].offsetLeft - 16;
+    $('.td-step b').textContent = '0' + (n + 1) + ' / 0' + fams.length;
   }
+  function go(n) { $('.td-slides').className = 'td-slides ' + (n < cur ? 'from-left' : 'from-right'); slide((n + fams.length) % fams.length); }
+  navs.forEach(function (b, i) { b.onclick = function () { go(i); }; });
+  $$('.td-step button').forEach(function (b, i) { b.onclick = function () { go(cur + (i ? 1 : -1)); }; });
+  fams.forEach(function (f) {
+    var b = $('.td-open', f), box = document.getElementById(b.getAttribute('aria-controls')), rows = $$('tbody tr', box), more = $('.hd-more', box), max = few;
+    function draw() { rows.forEach(function (r, i) { r.hidden = i >= max; }); more.hidden = rows.length <= max; $('.td-count', box).textContent = 'Showing ' + Math.min(max, rows.length) + ' of ' + rows.length + ' results'; }
+    more.onclick = function () { var from = max; max += few; draw(); $('a', rows[from]).focus({ preventScroll: true }); };
+    b.onclick = function () { var on = box.hidden; box.hidden = !on; b.setAttribute('aria-expanded', on); b.firstChild.textContent = on ? 'Hide models' : 'View models'; };
+    draw();
+  });
+  slide(0);
+  /* swipe: finger on a phone, mouse drag or two fingers on a trackpad on a computer */
+  var x0, y0, dragged, wheel = 0, wheelEnd, slides = $('.td-slides');
+  function swipe(dx, dy) { if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1)); }
+  slides.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+  slides.addEventListener('touchend', function (ev) { swipe(ev.changedTouches[0].clientX - x0, ev.changedTouches[0].clientY - y0); }, { passive: true });
+  slides.addEventListener('mousedown', function (ev) {
+    dragged = false;
+    if (ev.button || !ev.target.closest('.td-fam__top')) return;      /* the models table stays selectable */
+    x0 = ev.clientX; y0 = ev.clientY;
+    function move(e) { if (Math.abs(e.clientX - x0) > 8) { dragged = true; slides.classList.add('is-drag'); } }
+    function up(e) { removeEventListener('mousemove', move); removeEventListener('mouseup', up); slides.classList.remove('is-drag'); if (dragged) { getSelection().removeAllRanges(); swipe(e.clientX - x0, e.clientY - y0); } }
+    addEventListener('mousemove', move); addEventListener('mouseup', up);
+  });
+  slides.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
+  slides.addEventListener('click', function (ev) { if (dragged) { ev.preventDefault(); ev.stopPropagation(); dragged = false; } }, true);
+  slides.addEventListener('wheel', function (ev) {
+    if (Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
+    ev.preventDefault();      /* or the browser goes back a page */
+    clearTimeout(wheelEnd); wheelEnd = setTimeout(function () { wheel = 0; }, 180);
+    if (wheel === null) return;
+    wheel += ev.deltaX;
+    if (Math.abs(wheel) > 60) { go(cur + (wheel > 0 ? 1 : -1)); wheel = null; }      /* one step per gesture */
+  }, { passive: false });
 
-  /* ---- Technical Data buttons open their tab ---- */
-  $$('[data-tab]').forEach(function (a) { a.addEventListener('click', function () { jQuery('#tab-' + a.dataset.tab).tab('show'); }); });
+  /* the Technical Data buttons of the cards open their family */
+  $$('[data-tab]').forEach(function (a) { a.addEventListener('click', function () { slide(navs.findIndex(function (b) { return b.dataset.fam === a.dataset.tab; })); }); });
 
   /* ---- FAQ: 4 questions, then Show more ---- */
   var rest = $$('.gr-faq details').slice(4), faqMore = $('.gr-faq .hd-more');

@@ -11,7 +11,7 @@ This page replaces [lagrinding.com/granulators-for-recycling-plastic](https://la
 
 <a href="https://la-grinding-granulators.vercel.app/granulators-for-recycling-plastic/"><img src="docs/screenshots/first-screen-desktop.jpg" height="400" alt="Top of the page on a computer"> <img src="docs/screenshots/first-screen-mobile.jpg" height="400" alt="Top of the page on a phone"></a>
 
-More of the page: [computer](docs/screenshots/granulators-desktop.jpg) · [phone](docs/screenshots/granulators-mobile.jpg)
+More of the page: [computer](docs/screenshots/granulators-desktop.jpg) · [phone](docs/screenshots/granulators-mobile.jpg) · [Technical Data](docs/screenshots/technical-data.jpg)
 
 ## Where is...
 
@@ -52,7 +52,7 @@ More of the page: [computer](docs/screenshots/granulators-desktop.jpg) · [phone
 | A question or its answer | `src/faq.json` |
 | Where a card or its Technical Data button goes | `CARDS` in `build.py` |
 | The Shop by Industry cards | `INDUSTRIES` in `build.py` |
-| The Technical Data tabs | `TABS` in `build.py` |
+| The text and data of Technical Data | `FAMILIES` in `build.py` |
 | The 5% and 10% discounts | `PROMO` in `build.py` |
 | Colors | First line of `granulators.css`, see [Brand](#brand) |
 
@@ -84,7 +84,7 @@ Pushing to GitHub does not update the page. Do both.
 | <img src="docs/brand/button-orange.svg" width="72" alt="Button orange"> | Button orange | `#D9421F` | - | Any button on hover or tap, 5% / 10% OFF tags |
 | <img src="docs/brand/menu-orange.svg" width="72" alt="Menu orange"> | Menu orange | `#EC5238` | - | Left menu titles and checked boxes |
 | <img src="docs/brand/link-orange.svg" width="72" alt="Link orange"> | Link orange | `#C93A20` | - | Text links, and product names on hover |
-| <img src="docs/brand/gray-gradient.svg" width="72" alt="Gray gradient"> | Gray gradient | `#C0C0C0` → `#D9D9D9` | `--gray` | Express Delivery bar, offer and Show More buttons |
+| <img src="docs/brand/gray-gradient.svg" width="72" alt="Gray gradient"> | Gray gradient | `#C0C0C0` → `#D9D9D9` | `--gray` | Express Delivery bar, offer and Show More buttons, Request a Quote in Technical Data |
 | <img src="docs/brand/button-gray.svg" width="72" alt="Button gray"> | Button gray | `#E1E4E8` | - | Request a Quote button |
 | <img src="docs/brand/border-gray.svg" width="72" alt="Border gray"> | Border gray | `#CFD3D8` | `--line` | Card borders |
 | <img src="docs/brand/page-gray.svg" width="72" alt="Page gray"> | Page gray | `#F2F2F3` | `--page` | Page background |

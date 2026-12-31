@@ -1,6 +1,6 @@
 # Flat icons
 
-Header menu icons (one per industry, transparent PNG) and the browser tab icon. The icons of the FAQs and Plastics Applications are Font Awesome, from the site theme.
+Header menu icons (one per industry, transparent PNG) and the browser tab icon. The icons of the FAQs are Font Awesome, from the site theme.
 
 | Preview | File | Used on | Final image | Original |
 |---|---|---|---|---|

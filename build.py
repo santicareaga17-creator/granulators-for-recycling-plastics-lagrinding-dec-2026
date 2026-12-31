@@ -214,14 +214,14 @@ def size(h):    # 1-1/2" or 10mm as inches, only to sort them
 HOLES = sorted(uniq('hole', 'Screens'), key=size)
 hole = lambda h: h.replace('"', '″').replace('-', '\u2011')       # 1-1/2″ never breaks in two lines
 
-# title, categories it shows below (None = opens the quote form), photo, text, technical tab
+# title, categories it shows below (None = opens the quote form), photo, text, its technical data
 CARDS = [
- ('Granulator Knives', ['Rotor Knives', 'Bed Knives'], photo('Rotor Knives', prefer='GK071202'), f'{n("Rotor Knives", "Bed Knives")} rotor and bed knives in D2 tool steel', 'knives'),
- ('Granulator Screens', ['Screens'], photo('Screens', prefer='GA171294'), f'{n("Screens")} screens, holes from {hole(HOLES[0])} to {hole(HOLES[-1])}', 'screens'),
- ('Tire Recycling', ['Tire Shredder Knives'], photo('Tire Shredder Knives'), 'Vascowear knives for tire recycling machines', 'tire'),
+ ('Granulator Knives', ['Rotor Knives', 'Bed Knives'], photo('Rotor Knives', prefer='GK071202'), f'{n("Rotor Knives", "Bed Knives")} rotor and bed knives in D2 tool steel', 'granulator-knives'),
+ ('Granulator Screens', ['Screens'], photo('Screens', prefer='GA171294'), f'{n("Screens")} screens, holes from {hole(HOLES[0])} to {hole(HOLES[-1])}', 'granulator-screens'),
+ ('Tire Recycling', ['Tire Shredder Knives'], photo('Tire Shredder Knives'), 'Vascowear knives for tire recycling machines', 'tire-recycling'),
  ('Shop Granulators', CAT, A + 'products/category-cards/granulator-knives.jpg', f'See all {len(P)} products in the lagrinding.com shop', ''),
- ('Pelletizer Knives', ['Pelletizer Knives'], photo('Pelletizer Knives', prefer='GK071726'), f'{n("Pelletizer Knives")} knives in high speed steel, stainless steel, D2 and ASP 2053', 'knives'),
- ('Shredder Knives', ['Crown Shredders', 'Flat Cutters'], photo('Crown Shredders', prefer='GK071468'), f'{n("Crown Shredders", "Flat Cutters")} crown shredders and flat cutters in D2 tool steel', 'knives'),
+ ('Pelletizer Knives', ['Pelletizer Knives'], photo('Pelletizer Knives', prefer='GK071726'), f'{n("Pelletizer Knives")} knives in high speed steel, stainless steel, D2 and ASP 2053', 'pelletizer-knives'),
+ ('Shredder Knives', ['Crown Shredders', 'Flat Cutters'], photo('Crown Shredders', prefer='GK071468'), f'{n("Crown Shredders", "Flat Cutters")} crown shredders and flat cutters in D2 tool steel', 'shredder-knives'),
  ('Sharpening', LAG + '/sharpening/', A + 'products/category-cards/sharpening.jpg', 'We keep OEM tolerances and angles, and return your knives in matching sets', ''),
  ('Custom Knives & Screens', None, A + 'products/category-cards/custom-knives.jpg', 'Made from your sample or technical drawing', '')]
 def ocard(t, to, img, d, tab):
@@ -232,54 +232,57 @@ def ocard(t, to, img, d, tab):
 cards = ''.join(ocard(*c) for c in CARDS)
 kinds = ''.join(f'<a class="hd-c hd-c--s" href="#products" data-set="c:{e(k)}">{frame(photo(k))}<strong>{e(k)}</strong><small>{c} products</small></a>' for k, c in kc.items())
 
-# ---- technical data: the tabs of the live page, with all its text, lists and identification sheets; numbers are counted from the shop
+# ---- technical data: one product family at a time, with its text, drawings and models; numbers are counted from the shop
 UP = LAG + '/wp-content/uploads/2022/07/'
-def sheet(label, f):
-    pdf = f.endswith('.pdf')
-    return f'<a class="gr-id" href="{UP}{f}" target="_blank" rel="noopener"><i class="fas fa-{"file-pdf" if pdf else "file-image"}" aria-hidden="true"></i><span><b>{label}</b><small>{"Open PDF" if pdf else "Open image"}</small></span><i class="fas fa-info-circle" aria-hidden="true"></i></a>'
-def table(*rows): return '<dl class="gr-table">' + ''.join(f'<div><dt>{k}</dt><dd>{e(v) if isinstance(v, str) else e(", ".join(v))}</dd></div>' for k, v in rows) + '</dl>'
-def ident(title, link, img, alt, wh, *rows):
-    return f'<article class="gr-ident"><h3>{title}</h3>{link}<img src="{A}technical/{img}.webp" alt="{alt}" width="{wh[0]}" height="{wh[1]}" loading="lazy">{table(*rows) if rows else ""}</article>'
-def intro(img, alt, text): return f'<div class="gr-intro"><img src="{img}" alt="{alt}" loading="lazy"><div>{text}</div></div>'
-def bullets(title, xs): return f'<div class="gr-list"><h3>{title}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div>'
-PIPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 4h14c2.2 0 4 3.600 4 8s-1.800 8-4 8H6c-3.300 0-6-3.600-6-8s2.700-8 6-8zm0 3c-1.700 0-3 2.200-3 5s1.300 5 3 5 3-2.200 3-5-1.300-5-3-5z"/></svg>'
-APPS = [('fill-drip', 'Injection molding'), ('', 'Pipe and tube'), ('wine-bottle', 'Blow molding'), ('recycle', 'Recycling'), ('cogs', 'Compounding and extruding'), ('temperature-high', 'Thermoforming'), ('sync-alt', 'Rotational molding'), ('briefcase-medical', 'Medical devices'), ('layer-group', 'Film and sheet')]
-apps = '<div class="gr-list gr-list--icons"><h3>Plastics applications</h3><ul>' + ''.join(f"""<li><span>{f'<i class="fas fa-{i}" aria-hidden="true"></i>' if i else PIPE}</span>{t}</li>""" for i, t in APPS) + '</ul></div>'
-def ask(t, item): return f'<div class="hd-links"><a class="tc-technical__link" {QUOTE} data-item="{e(item)}">{t} <span class="tc-technical__link-arrow" aria-hidden="true">›</span></a></div>'
-KN, SH = ('Rotor Knives', 'Bed Knives'), ('Crown Shredders', 'Flat Cutters')
-edges = [b for b in uniq('bevel', *KN) if b != 'Single Bevel- 2 Edge']       # same edge typed two ways in the shop
-TABS = [
- ('screens', 'Granulator Screens', intro(photo('Screens', prefer='GA171294'), 'Granulator screen',
-   '<p>Screens are available in standard carbon tool steel and in Hardox wear-resistant steel. Hardox is preferred when processing abrasive materials or running long shifts with minimal downtime.</p>'
-   '<p>We can reverse engineer granulator screens based on a physical sample or drawing, with custom hole diameters, spacing, and sheet thicknesses.</p>'
-   + table(('Material', uniq('material', 'Screens')), ('Hole sizes', [hole(h) for h in HOLES])))
-  + '<div class="gr-idents gr-idents--2">'
-  + ident('Single &amp; No Flange', sheet('Screen Identification', 'Screen_ID_-_Single_and_No_Flange.pdf'), 'screen-drawing-single-and-no-flange', 'Screen drawing: no flange and single flange options', (1200, 1238))
-  + ident('Bar &amp; Double Flanged', sheet('Screen Identification', 'Screen_ID_Bar_and_Double_Flange.pdf'), 'screen-drawing-bar-and-double-flange', 'Screen drawing: double flange and bar flange options', (1200, 1138))
-  + '</div>' + ask('Granulators Request', 'Granulator screens')),
- ('knives', 'Granulator Knives', intro(A + 'products/category-cards/granulator-knives.jpg', 'Granulator, shredder and pelletizer knives',
-   '<p><b>Los Angeles Grinding offers high quality, high performance granulator knives manufactured to the exact tolerances and machined to specific OEM specifications.</b></p>'
-   '<p>All our granulator knives are made from D-2 12% chrome material which is going to deliver durability and edge strength for longer wear and extended life in a variety of plastics applications.</p>')
-  + '<div class="gr-idents">'
-  + ident('Shredder', sheet('Shredder Identification', 'Shredder_ID.pdf'), 'shredder-knife-drawing', 'Shredder knife drawing: concaved crown, raised crown and flat cutter', (1200, 1110),
-      ('Shapes', 'Concaved crown, raised crown, flat cutter'), ('Material', uniq('material', *SH)), ('Length', inches(*SH)), ('Holes', 'Counterbored or tapped'))
-  + ident('Pelletizer', sheet('Pelletizer Identification', 'Pelletizer_ID.pdf'), 'pelletizer-knife-drawing', 'Pelletizer knife drawing: double bevel, single bevel and tapered ends', (1200, 1135),
-      ('Shapes', 'Double bevel, single bevel, single bevel with tapered ends'), ('Material', uniq('material', 'Pelletizer Knives')), ('Length', inches('Pelletizer Knives')))
-  + ident('Fly Knife', sheet('Fly Knife Identification', 'Fly_Knife_ID.jpg'), 'granulator-knife-drawing', 'Fly knife drawing: size, bevel options and hole options', (1200, 1024),
-      ('Material', uniq('material', *KN)), ('Length', inches(*KN)), ('Edges', edges), ('Holes', 'Counterbored, countersunk, through, slotted'))
-  + '</div><div class="gr-lists">'
-  + apps
-  + bullets('Some of the machines we make granulator knives for', ['Alsteele', 'Baima', 'Ball and Jewell', 'Buss-Condux', 'Conair', 'Cumberland', 'Foremost', 'Granutec', 'Herbold', 'P.G.', 'Nelmor', 'Polymer', 'Process Control', 'Rapid American', 'Sprout Waldron'])
-  + '</div>' + ask('Granulators Request', 'Granulator knives')),
- ('tire', 'Tire Recycling', intro(photo('Tire Shredder Knives'), 'Tire shredder knife',
-   '<p>L.A. Grinding can supply high quality replacement knives for tire recycling machines. Depending on your application we have knives available in D2, M2, Modified A8 and Vasco Wear. Knives manufactured by L.A. Grinding will meet or exceed OEM specifications.</p>'
-   '<p>L.A. Grinding can also regrind your used tire shredder knives with a quick turnaround to the OEM specs, holding tolerances within .002″. Call our professional sales staff for a quote today.</p>'
-   + table(('Material', 'D2, M2, Modified A8 and Vasco Wear'), ('Regrind tolerance', 'Within .002″')))
-  + '<div class="gr-lists">' + bullets('Knives and accessories for these tire shredder machines', ['Barclay', 'Columbus McKinnon', 'Eldan-Rasper', 'Granutech', 'Predator']) + f'<img class="gr-tires" src="{A}products/industry-cards/tires.webp" alt="Used tires ready for recycling" width="1100" height="400" loading="lazy"></div>' + ask('Granulators Request', 'Tire shredder knives'))]
-tabs = '<ul class="nav hd-tabs" role="tablist">' + ''.join(f'<li class="nav-item" role="presentation"><a class="nav-link{" active" * (i == 0)}" id="tab-{k}" data-toggle="pill" href="#tech-{k}" role="tab" aria-controls="tech-{k}" aria-selected="{str(i == 0).lower()}">{t}</a></li>' for i, (k, t, _) in enumerate(TABS)) + f'<li class="nav-item" role="presentation"><a class="nav-link" href="{CAT}">Shop Granulators</a></li></ul>'
-# on phones the panes are a swipe carousel, kept in step with the tabs
-panes = '<div class="hd-car gr-swipe" data-car><div class="hd-pager"><button type="button" aria-label="Previous">‹</button><span></span><button type="button" aria-label="Next">›</button></div><div class="hd-row tab-content">' + ''.join(f'<div class="tab-pane fade{" show active" * (i == 0)}" id="tech-{k}" role="tabpanel" aria-labelledby="tab-{k}">{b}</div>' for i, (k, t, b) in enumerate(TABS)) + '</div></div>'
-technical = f'<section class="gr-technical" id="technical" aria-labelledby="technical-title"><h2 class="hd-h" id="technical-title">Technical Data</h2>{tabs}<div class="hd-panel">{panes}</div></section>'
+KN, PE, SH, TI = ['Rotor Knives', 'Bed Knives', 'Block Knives'], ['Pelletizer Knives'], ['Crown Shredders', 'Flat Cutters'], ['Tire Shredder Knives']
+EDGES = ', '.join(b for b in uniq('bevel', *KN) if b != 'Single Bevel- 2 Edge')       # same edge typed two ways in the shop
+mat = lambda *c: ', '.join(uniq('material', *c))
+# button label, file, drawing, alt, width, height
+SHEETS = {'single': ('Single &amp; No Flange Screens', 'Screen_ID_-_Single_and_No_Flange.pdf', 'screen-drawing-single-and-no-flange', 'Screen drawing: no flange and single flange options', 1200, 1238),
+          'double': ('Bar &amp; Double Flange Screens', 'Screen_ID_Bar_and_Double_Flange.pdf', 'screen-drawing-bar-and-double-flange', 'Screen drawing: double flange and bar flange options', 1200, 1138),
+          'fly': ('Fly Knives', 'Fly_Knife_ID.jpg', 'granulator-knife-drawing', 'Fly knife drawing: size, bevel options and hole options', 1200, 1024),
+          'pelletizer': ('Pelletizer Knives', 'Pelletizer_ID.pdf', 'pelletizer-knife-drawing', 'Pelletizer knife drawing: double bevel, single bevel and tapered ends', 1200, 1135),
+          'shredder': ('Shredder Knives', 'Shredder_ID.pdf', 'shredder-knife-drawing', 'Shredder knife drawing: concaved crown, raised crown and flat cutter', 1200, 1110)}
+# text word for word from lagrinding.com
+FAMILIES = [
+ ('Granulator Screens', ['Screens'], ['Screens are available in standard carbon tool steel and in Hardox wear-resistant steel. Hardox is preferred when processing abrasive materials or running long shifts with minimal downtime.',
+   'We can reverse engineer granulator screens based on a physical sample or drawing, with custom hole diameters, spacing, and sheet thicknesses.'],
+  [('Material', mat('Screens')), ('Hole sizes', ', '.join(map(hole, HOLES))), ('Flanges', 'No flange, single, double, bar')], ['single', 'double']),
+ ('Granulator Knives', KN, ['Los Angeles Grinding offers high quality, high performance granulator knives manufactured to the exact tolerances and machined to specific OEM specifications.',
+   'All our granulator knives are made from D-2 12% chrome material which is going to deliver durability and edge strength for longer wear and extended life in a variety of plastics applications.'],
+  [('Material', mat(*KN)), ('Length', inches(*KN)), ('Edges', EDGES), ('Holes', 'Counterbored, countersunk, through, slotted')], ['fly']),
+ ('Pelletizer Knives', PE, [], [('Material', mat(*PE)), ('Length', inches(*PE)), ('Shapes', 'Double bevel, single bevel, single bevel with tapered ends')], ['pelletizer']),
+ ('Shredder Knives', SH, [], [('Material', mat(*SH)), ('Length', inches(*SH)), ('Shapes', 'Concaved crown, raised crown, flat cutter'), ('Holes', 'Counterbored or tapped')], ['shredder']),
+ ('Tire Recycling', TI, ['L.A. Grinding can supply high quality replacement knives for tire recycling machines. Depending on your application we have knives available in D2, M2, Modified A8 and Vasco Wear. Knives manufactured by L.A. Grinding will meet or exceed OEM specifications.',
+   'L.A. Grinding can also regrind your used tire shredder knives with a quick turnaround to the OEM specs, holding tolerances within .002″.'],
+  [('Material', 'D2, M2, Modified A8 and Vasco Wear'), ('Regrind tolerance', 'Within .002″')], [])]
+assert sorted(c for _, cs, *_ in FAMILIES for c in cs) == sorted(kc)       # every category is in exactly one family
+anchor = lambda name: re.sub('[^a-z0-9]+', '-', name.lower())
+def data(p):
+    models = ', '.join(m.removeprefix('S ') if p['machine'] == 'Triple S' else m for m in p['models'])
+    return {'Fits': f"{p['machine']} {models}".strip(), 'Hole size': p['hole'].replace('"', '″'), 'Size (L × W)': ' × '.join(p[k] + '″' for k in ('length', 'width') if p[k]),
+            'Material': ', '.join(p['material']), 'Edge': p['bevel'], 'Replaces OEM#': ', '.join(p['oem_sku'])}
+def models(cats, name):
+    ps = [p for p in P if p['category'] in cats]
+    ds = [{'Model#': p['sku'], **data(p)} for p in ps]
+    cols = [k for k in ds[0] if any(d[k] for d in ds)]
+    cell = lambda p, k, v: f'<th scope="row"><a href="{e(p["url"])}">{e(v)}</a></th>' if k == 'Model#' else f'<td data-l="{k}">{e(v) or "–"}</td>'
+    rows = ''.join(f'<tr>{"".join(cell(p, k, d[k]) for k in cols)}</tr>' for p, d in zip(ps, ds))
+    return f'''<p class="td-count" role="status"></p><table class="td-table"><caption class="sr-only">{name}: technical data by model number</caption><thead><tr>{''.join(f'<th scope="col">{k}</th>' for k in cols)}</tr></thead><tbody>{rows}</tbody></table>
+<button class="hd-more" type="button" hidden>Show more</button>'''
+def drawing(k):
+    label, f, img, alt, w, h = SHEETS[k]
+    return f'<figure><img src="{A}technical/{img}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy"><a class="td-link" href="{UP}{f}" target="_blank" rel="noopener"><i class="far fa-file-{"pdf" if f.endswith("pdf") else "image"}" aria-hidden="true"></i> {label} ID Sheet</a></figure>'
+def family(name, cats, text, rows, sheets):
+    k = anchor(name)
+    draw = f'<div class="td-draw">{"".join(map(drawing, sheets))}</div>' if sheets else f'<div class="td-draw td-draw--tires"><figure><img src="{photo(cats[0])}" alt="Tire shredder knife" loading="lazy"></figure><img src="{A}products/industry-cards/tires.webp" alt="Used tires ready for recycling" width="1100" height="400" loading="lazy"></div>'
+    return f'''<section class="td-fam" aria-labelledby="f-{k}"><div class="td-fam__top"><div><h3 id="f-{k}">{name}</h3>{''.join(f'<p>{e(t)}</p>' for t in text)}
+<dl>{''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in rows)}</dl><div class="td-fam__btns"><button class="td-open" type="button" aria-expanded="false" aria-controls="r-{k}"><span>View models</span> <i>{n(*cats)}</i></button>{quote('Request a Quote', name, 'td-pill')}<a class="td-pill td-pill--line" {PICKUP} role="button">Schedule Pickup</a></div></div>{draw}</div><div id="r-{k}" hidden>{models(cats, name)}</div></section>'''
+nav = ''.join(f'<button type="button" data-fam="{anchor(f[0])}"><img src="{A}products/pieces/{anchor(f[0])}.png" alt=""><span>{f[0]}</span></button>' for f in FAMILIES)
+technical = f'''<section class="gr-technical" id="technical" aria-labelledby="technical-title"><h2 class="hd-h" id="technical-title">Technical Data</h2><div class="hd-panel"><div class="td"><div class="td-nav" role="group" aria-label="Technical data by product">{nav}</div>
+<div class="td-step"><b role="status"></b><span></span><button type="button" aria-label="Previous"><i class="fas fa-chevron-left" aria-hidden="true"></i></button><button type="button" aria-label="Next"><i class="fas fa-chevron-right" aria-hidden="true"></i></button></div>
+<div class="td-slides">{''.join(family(*f) for f in FAMILIES)}</div>
+<p class="td-ask">Not sure which part fits? {quote('Request a Quote', 'Help finding a part', 'td-pill')}</p></div></div></section>'''
 
 # every maker of the shop filter plus the ones only the live page names; those open the quote form
 ONLY_PAGE = ['Alsteele', 'Baima', 'Buss-Condux', 'Eldan-Rasper', 'P.G.', 'Polymer', 'Predator', 'Process Control', 'Sprout Waldron']

@@ -1,6 +1,6 @@
 # Industry photos
 
-The two "Shop by Industry" cards, and the tires of the Tire Recycling tab.
+The two "Shop by Industry" cards, and the tires of Tire Recycling in Technical Data.
 
 | Preview | File | Used on | Final image | Original |
 |---|---|---|---|---|

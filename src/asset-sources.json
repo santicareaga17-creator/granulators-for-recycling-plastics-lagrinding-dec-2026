@@ -155,6 +155,26 @@
   "source": "https://lagrinding.com/wp-content/uploads/2022/05/lag-recycling-bottom-bg.jpg",
   "edit": "cropped, turned from blue to black and white"
  },
+ "/assets/products/pieces/granulator-knives.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/08/GK071348.jpg",
+  "edit": "one knife cut out, tilted, background removed"
+ },
+ "/assets/products/pieces/granulator-screens.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/08/GA171245.jpg",
+  "edit": "background removed, resized"
+ },
+ "/assets/products/pieces/pelletizer-knives.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/08/GK071726.jpg",
+  "edit": "one knife cut out, background removed"
+ },
+ "/assets/products/pieces/shredder-knives.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/08/GK071468.jpg",
+  "edit": "one view cut out, background removed"
+ },
+ "/assets/products/pieces/tire-recycling.png": {
+  "source": "https://lagrinding.com/wp-content/uploads/2025/08/GK073020.jpg",
+  "edit": "one view cut out, background removed"
+ },
  "/assets/reused/lagrinding-pages/footer-credit-jast-media.png": {
   "source": "https://lagrinding.com/wp-content/themes/jm-understrap-child/assets/dist/img/jast-media-logo-white.png",
   "edit": ""

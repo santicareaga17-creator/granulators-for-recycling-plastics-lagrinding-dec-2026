@@ -11,6 +11,7 @@ One folder per shop category.
 | [`flat-cutters/`](flat-cutters/) | 1 |
 | [`industry-cards/`](industry-cards/) | 3 |
 | [`pelletizer-knives/`](pelletizer-knives/) | 8 |
+| [`pieces/`](pieces/) | 5 |
 | [`rotor-knives/`](rotor-knives/) | 45 |
 | [`screens/`](screens/) | 20 |
 | [`tire-shredder-knives/`](tire-shredder-knives/) | 4 |
