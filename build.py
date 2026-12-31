@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Granulators for Recycling Plastics page in site/ from src/. Standard library only:  python3 build.py
 
-src/products.json           the 243 granulator products of the lagrinding.com shop, with their specifications
+src/products.json           the granulator products of the lagrinding.com shop, with their specifications
 src/lagrinding-shell.json   header, footer, pop-up forms and closing sections: live lagrinding.com markup, as is
 src/granulators-form.html   the "Granulators Request" pop-up of lagrinding.com/granulators-for-recycling-plastic
 site/assets/                every image, stylesheet and script the page loads
@@ -72,7 +72,7 @@ def side(ps, head, href, groups, shut):
         c = collections.Counter(v for p in ps for v in set(vals(p)) if v)
         name = lambda v: f'<a href="{e(SHOP[v])}">{e(v)}</a>' if k == 'c' else e(v)
         key = lambda v: [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', v)]
-        li = ''.join(f'<li><label><input type="checkbox" data-k="{k}" value="{e(v)}"{f' aria-label="Filter by {e(v)}"' if k == 'c' else ''}><span>{name(v)} <i>({c[v]})</i></span></label></li>' for v in sorted(c, key=key))
+        li = ''.join(f'<li><label><input type="checkbox" data-k="{k}" value="{e(v)}"{f' aria-label="Filter by {e(v)}"' if k == 'c' else ''}><span>{name(v)}{f" <i>({c[v]})</i>" if c[v] < len(P) else ""}</span></label></li>' for v in sorted(c, key=key))
         out += f'<details{'' if g in shut else ' open'}><summary>{g}</summary><ul{' class="is-long"' if len(c) > 40 else ''}>{li}</ul></details>'
     return f'''<button class="hd-side__open" type="button" aria-controls="side" aria-expanded="false"><i class="fas fa-sliders-h" aria-hidden="true"></i> Categories &amp; Filters</button>
 <aside class="hd-side" id="side" aria-label="Categories and filters"><button class="hd-side__close" type="button" aria-label="Close filters">×</button>
@@ -136,13 +136,15 @@ def visit(img, bg, who, street, city, tel, phone, home):
 INDUSTRIES = [('Plastic', 'plastic', 'plastic', 'Injection molding, blow molding, thermoforming and extruding'), ('Recycling and Waste management', 'recycling', 'recycling-and-waste-management', 'Granulators, shredders, pelletizers and tire recycling')]
 assert {n for n, *_ in INDUSTRIES} == {i for p in P for i in p['industry']}
 INDUSTRY = '<section class="hd-panel gr-ind" aria-labelledby="industry-title"><h2 class="hd-h" id="industry-title">Shop by industry</h2>' + pager('gr-ind__row', ''.join(f'<article><a href="https://lagrinding.com/shop/?swoof=1&amp;pa_main-industry={slug}"><img src="{A}products/industry-cards/{f}.webp" alt="" width="960" height="640" loading="lazy"><b>{n}</b><small>{t}</small><span>Shop Now</span></a><a class="gr-see" href="#products" data-set="i:{n}" aria-label="See {n} products on this page">See products <i class="fas fa-chevron-down" aria-hidden="true"></i></a></article>' for n, f, slug, t in INDUSTRIES), 'Industries') + '</section>'
+TECH_PAGE = 'https://la-grinding-technical-data.vercel.app/product-category/granulators/technical-data/'
+def tech_banner(h, title, text, img): return f'<div class="hd-ask hd-ask--tech"><div><{h}>{title}</{h}><p>{text}</p></div><a class="td-pill" href="{TECH_PAGE}">See Technical Data</a><img src="{A}home-banners/technical-data/{img}.webp" alt="" loading="lazy"></div>'
 PROMO = f'''<section class="hd-promo" aria-label="Delivery and bulk orders">{pager('hd-row--1', f'''<article class="hd-deal hd-deal--bulk"><div class="hd-deal__text"><img src="/assets/logos/la-grinding-and-arizona-grinding-white.webp" alt="L.A. Grinding and Arizona Grinding"><h2>Order in bulk.</h2><p>Granulator, pelletizer and shredder knives &amp; screens for recycling and plastics operations.</p><a class="hd-cta" href="#products">Shop All Knives &amp; Screens</a></div>
 <div class="hd-deal__bulk"><div class="hd-deal__bolts">{''.join(f'<img src="{A}home-banners/promo-carousel/flat-cutter-{side}.webp" alt="{'Flat cutters' if i == 0 else ''}" loading="lazy">' for i, side in enumerate(['front', 'back', 'front', 'back', 'back', 'front', 'back', 'front']))}</div>
 <h3>Bulk Discounts Available</h3><ul>{off(5, 50)}{off(10, 100)}</ul></div></article>
 <article class="hd-deal"><div class="hd-deal__text"><h2>Order now, get it faster</h2>
 <p>Get 2-day express delivery on select granulator knives and screens in California, Nevada, and Arizona. Subject to availability. <a href="{LAG}/terms-and-conditions/">Terms &amp; restrictions apply.</a></p><a class="hd-cta" href="#products">Shop Now</a></div>
 <img class="hd-deal__photo" src="/assets/home-banners/promo-carousel/express-delivery-knives.webp" alt="Knives sharpened by L.A. Grinding"></article>{visit('visit-us-burbank-desktop.webp', '#02264a', 'L.A. Grinding', '305 N. Victory Blvd.', 'Burbank, CA 91502', '818-846-9134', 'visit-us-burbank-mobile.webp', LAG + '/')}{visit('visit-us-phoenix-desktop.webp', '#01214d', 'Arizona Grinding', '319 W. Lone Cactus, Unit #D', 'Phoenix, AZ 85027', '623-780-9134', 'visit-us-phoenix-mobile.webp', LAG + '/arizona-grinding/')}''', 'Offers')}
-<div class="hd-ask"><div><h2>Not sure which part fits?</h2><p>Send us the part number or a photo and our product specialists will quote it.</p></div><a {QUOTE} data-item="Help finding a part">Request a Quote</a><img src="/assets/home-banners/help-banners/not-sure-which-part-fits.webp" alt="" loading="lazy"></div></section>'''
+<div class="hd-ask"><div><h2>Not sure which part fits?</h2><p>Send us the part number or a photo and our product specialists will quote it.</p></div><a {QUOTE} data-item="Help finding a part">Request a Quote</a><img src="/assets/home-banners/help-banners/not-sure-which-part-fits.webp" alt="" loading="lazy"></div>{tech_banner('h2', 'Granulator Knives &amp; Screens Technical Data', 'Specifications and ID sheets for knives and screens', 'machine-operator')}</section>'''
 
 # Real Google reviews (read Dec 30, 2026). None of them mentions granulators or plastics, so these are about knives and sharpening in general.
 # shortcut: excerpts and dates are typed in, use the Trustindex widget when this moves to lagrinding.com
@@ -219,7 +221,7 @@ CARDS = [
  ('Granulator Knives', ['Rotor Knives', 'Bed Knives'], photo('Rotor Knives', prefer='GK071202'), f'{n("Rotor Knives", "Bed Knives")} rotor and bed knives in D2 tool steel', 'granulator-knives'),
  ('Granulator Screens', ['Screens'], photo('Screens', prefer='GA171294'), f'{n("Screens")} screens, holes from {hole(HOLES[0])} to {hole(HOLES[-1])}', 'granulator-screens'),
  ('Tire Recycling', ['Tire Shredder Knives'], photo('Tire Shredder Knives'), 'Vascowear knives for tire recycling machines', 'tire-recycling'),
- ('Shop Granulators', CAT, A + 'products/category-cards/granulator-knives.jpg', f'See all {len(P)} products in the lagrinding.com shop', ''),
+ ('Shop Granulators', CAT, A + 'products/category-cards/granulator-knives.jpg', 'See all products in the lagrinding.com shop', ''),
  ('Pelletizer Knives', ['Pelletizer Knives'], photo('Pelletizer Knives', prefer='GK071726'), f'{n("Pelletizer Knives")} knives in high speed steel, stainless steel, D2 and ASP 2053', 'pelletizer-knives'),
  ('Shredder Knives', ['Crown Shredders', 'Flat Cutters'], photo('Crown Shredders', prefer='GK071468'), f'{n("Crown Shredders", "Flat Cutters")} crown shredders and flat cutters in D2 tool steel', 'shredder-knives'),
  ('Sharpening', LAG + '/sharpening/', A + 'products/category-cards/sharpening.jpg', 'We keep OEM tolerances and angles, and return your knives in matching sets', ''),
@@ -279,7 +281,7 @@ def family(name, cats, text, rows, sheets):
     return f'''<section class="td-fam" aria-labelledby="f-{k}"><div class="td-fam__top"><div><h3 id="f-{k}">{name}</h3>{''.join(f'<p>{e(t)}</p>' for t in text)}
 <dl>{''.join(f'<div><dt>{a}</dt><dd>{e(v)}</dd></div>' for a, v in rows)}</dl><div class="td-fam__btns"><button class="td-open" type="button" aria-expanded="false" aria-controls="r-{k}"><span>View models</span> <i>{n(*cats)}</i></button>{quote('Request a Quote', name, 'td-pill')}<a class="td-pill td-pill--line" {PICKUP} role="button">Schedule Pickup</a></div></div>{draw}</div><div id="r-{k}" hidden>{models(cats, name)}</div></section>'''
 nav = ''.join(f'<button type="button" data-fam="{anchor(f[0])}"><img src="{A}products/pieces/{anchor(f[0])}.png" alt=""><span>{f[0]}</span></button>' for f in FAMILIES)
-technical = f'''<section class="gr-technical" id="technical" aria-labelledby="technical-title"><h2 class="hd-h" id="technical-title">Technical Data</h2><div class="hd-panel"><div class="td"><div class="td-nav" role="group" aria-label="Technical data by product">{nav}</div>
+technical = f'''<section class="gr-technical" id="technical" aria-labelledby="technical-title"><h2 class="hd-h" id="technical-title">Technical Data</h2>{tech_banner('h3', 'See all Granulator Knives &amp; Screens Technical Data', 'Every model, drawing and ID sheet on one page', 'warehouse')}<div class="hd-panel"><div class="td"><div class="td-nav" role="group" aria-label="Technical data by product">{nav}</div>
 <div class="td-step"><b role="status"></b><span></span><button type="button" aria-label="Previous"><i class="fas fa-chevron-left" aria-hidden="true"></i></button><button type="button" aria-label="Next"><i class="fas fa-chevron-right" aria-hidden="true"></i></button></div>
 <div class="td-slides">{''.join(family(*f) for f in FAMILIES)}</div>
 <p class="td-ask">Not sure which part fits? {quote('Request a Quote', 'Help finding a part', 'td-pill')}</p></div></div></section>'''

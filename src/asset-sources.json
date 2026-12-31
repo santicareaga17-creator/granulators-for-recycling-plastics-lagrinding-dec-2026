@@ -55,6 +55,18 @@
   "source": "L.A. Grinding homepage",
   "edit": "\"Visit Us!\" slide, portrait crop"
  },
+ "/assets/home-banners/technical-data/machine-operator.webp": {
+  "source": "Supplied for this project (not found on lagrinding.com)",
+  "edit": "enlarged and sharpened"
+ },
+ "/assets/home-banners/technical-data/parts-background.webp": {
+  "source": "https://lagrinding.com/wp-content/uploads/2022/03/granulators-slide-bg02v2.jpg",
+  "edit": "resized to 1400 px"
+ },
+ "/assets/home-banners/technical-data/warehouse.webp": {
+  "source": "Supplied for this project (not found on lagrinding.com)",
+  "edit": "cropped, enlarged and sharpened"
+ },
  "/assets/icons-and-ui/flaticons/favicon-100x100.png": {
   "source": "https://lagrinding.com/wp-content/uploads/2022/01/favicon-100x100.png",
   "edit": ""

@@ -2,7 +2,7 @@
 
 <sub>Written by `tools/make_docs.py`. Do not edit by hand.</sub>
 
-All 243 products. [Open as spreadsheet](products.csv).
+Every product on the page. [Open as spreadsheet](products.csv).
 
 - **Photo, name and Shop Now** open the product in the shop.
 - **Request a Quote** opens the Granulators Request form with the product already written.

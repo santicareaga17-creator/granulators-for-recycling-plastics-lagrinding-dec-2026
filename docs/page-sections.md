@@ -11,6 +11,7 @@ The [page](https://la-grinding-granulators.vercel.app/granulators-for-recycling-
 | Left menu | `side()`, `GROUPS` | `.hd-side` | - |
 | Offers carousel | `PROMO`, `off()`, `visit()` | `.hd-promo` | [promo-carousel](../site/assets/home-banners/promo-carousel/) |
 | Not sure which part fits? | end of `PROMO` | `.hd-ask` | [help-banners](../site/assets/home-banners/help-banners/) |
+| Two blue Technical Data banners | `tech_banner()`, `TECH_PAGE` | `.hd-ask--tech` | [technical-data](../site/assets/home-banners/technical-data/) |
 | Shop by Industry | `INDUSTRIES`, `INDUSTRY` | `.gr-ind` | [industry-cards](../site/assets/products/industry-cards/) |
 | Shop Parts by Brand | `brands` | `.hd-c` | [products](../site/assets/products/) |
 | Knives, Screens & Services | `CARDS`, `ocard()` | `.hd-c--q`, `.hd-tech` | [category-cards](../site/assets/products/category-cards/) |

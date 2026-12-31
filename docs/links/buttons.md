@@ -67,6 +67,12 @@ Elsewhere: [product cards](products.md) · [left menu](left-menu.md) · [header 
 |---|---|---|
 | **Request a Quote** | Opens the Granulators Request pop-up | Help finding a part |
 
+### Banners: Technical Data page
+
+| Button | What it does |
+|---|---|
+| **See Technical Data** | Opens [la-grinding-technical-data.vercel.app/product-category/granulators/technical-data](https://la-grinding-technical-data.vercel.app/product-category/granulators/technical-data/) |
+
 ### Shop by Industry
 
 | Button | What it does |

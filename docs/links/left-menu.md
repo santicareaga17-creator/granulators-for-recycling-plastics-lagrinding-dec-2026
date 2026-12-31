@@ -169,8 +169,8 @@ Top of the menu: **All Granulators** opens [shop: granulators](https://lagrindin
 
 | Option | Products |
 |---|---|
-| Plastic | 243 |
-| Recycling and Waste management | 243 |
+| Plastic | all |
+| Recycling and Waste management | all |
 
 ### Brand
 

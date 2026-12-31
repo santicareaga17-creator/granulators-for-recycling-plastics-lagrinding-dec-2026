@@ -20,7 +20,7 @@ md = lambda s: html.escape(str(s), quote=False).replace('|', '\\|')
 VOID = {'img', 'br', 'input', 'meta', 'link', 'source', 'hr'}
 AREAS = [('modal', 'Pop-ups'), ('offcanvas', 'Slide-out main menu'), ('tc-header__mobile-utility', 'Header, phones'), ('tc-header__mobile-actions', 'Header, phones'), ('tc-header__mobile-menu', 'Header, phones'),
          ('tc-header__mobile-searchbar', 'Header, phones'), ('tc-header__mega-menu', 'Header, Services and Shop All menus'), ('tc-header__search-wrap', 'Header search'), ('tc-header', 'Header, desktop'),
-         ('tc-hero', 'Hero banner'), ('hd-express', 'Express Delivery bar'), ('hd-oem', 'OEM Compatible strip'), ('hd-ask', 'Banner: Not sure which part fits?'), ('hd-promo', 'Offers carousel'), ('hd-side', 'Left menu'),
+         ('tc-hero', 'Hero banner'), ('hd-express', 'Express Delivery bar'), ('hd-oem', 'OEM Compatible strip'), ('hd-ask--tech', 'Banners: Technical Data page'), ('hd-ask', 'Banner: Not sure which part fits?'), ('hd-promo', 'Offers carousel'), ('hd-side', 'Left menu'),
          ('hd-p', 'Product card'), ('hd-reviews', 'Reviews'), ('hd-list', 'Product lists'), ('hd-lists', 'Product lists'), ('gr-ind', 'Shop by Industry'), ('hd-knives', 'Find Your Machine'), ('gr-technical', 'Technical Data'),
          ('lag-volume-cta', 'Banner: Buying in volume?'), ('lag-service-locations', 'Locations'), ('gr-contact', 'Banner: Have a question?'), ('gr-faq', 'FAQs'), ('ftr-bottom', 'Footer'), ('wrapper', 'Footer')]
 class Reader(HTMLParser):
@@ -31,7 +31,7 @@ class Reader(HTMLParser):
         if tag in ('h2', 'h3'): self.h = ''
         if tag in ('a', 'button') or tag == 'input' and a.get('type') == 'submit':
             classes = {c for s in self.stack for c in s[1]}
-            if 'td-table' in classes: return      # the 243 models: docs/links/products.md has them
+            if 'td-table' in classes: return      # the models: docs/links/products.md has them
             area = next((n for c, n in AREAS if c in classes), None)
             it = {'tag': tag, 'text': a.get('value', ''), 'area': area or self.head or 'Top of page', 'pane': self.head if 'td-fam' in classes else '', **{k: a.get(k, '') for k in ('href', 'class', 'aria-label', 'target')},
                   **{k: v for k, v in a.items() if k.startswith('data-')}}
@@ -86,7 +86,7 @@ def short(u):
     """A link that shows a readable address instead of the full one."""
     t = urllib.parse.unquote(u).split('://')[-1].split('#')[0]
     path, _, query = t.partition('?')
-    if '/product-category/' in path: path = 'shop: ' + path.strip('/').split('/')[-1]
+    if '/product-category/' in path and 'vercel.app' not in path: path = 'shop: ' + path.strip('/').split('/')[-1]
     if one := re.search(r'(?:^|&)pa_[\w-]+=([^&]+)', query): path = 'shop: ' + one[1]
     search = re.search(r'(?:^|&)s=([^&]+)', query)
     return f'[{md(path.removeprefix("www.").strip("/")) + (f" (search: {md(search[1].replace('+', ' '))})" if search else "")}]({u.replace(" ", "%20").replace("(", "%28").replace(")", "%29")})'
@@ -130,7 +130,7 @@ for g in dict.fromkeys(r[0] for r in shell): out += [f'## {md(g)}', '', table(['
 cats = collections.Counter(p['category'] for p in P)
 write_csv('products.csv', ['category', 'product', 'model number', 'machine', 'fits', 'hole size', 'length', 'width', 'material', 'edge', 'replaces OEM#', 'shop page', 'image file', 'final image', 'original image', 'representative photo'],
           [(p['category'], p['name'], p['sku'], p['machine'], ', '.join(p['models']), p['hole'], p['length'], p['width'], ', '.join(p['material']), p['bevel'], ', '.join(p['oem_sku']), p['url'], 'site' + p['image'], RAW + p['image'], p['image_source'], 'yes' if p['representative_photo'] else '') for c in cats for p in P if p['category'] == c])
-out = ['# Products', AUTO, f'All {len(P)} products. [Open as spreadsheet](products.csv).', '',
+out = ['# Products', AUTO, 'Every product on the page. [Open as spreadsheet](products.csv).', '',
        '- **Photo, name and Shop Now** open the product in the shop.', '- **Request a Quote** opens the Granulators Request form with the product already written.', '',
        '## Categories', '', table(['Category', 'Products', 'Photos'], [(f'[{md(c)}](#{slug(c)})', n, f'[folder](../../site/assets/products/{slug(c)}/)') for c, n in cats.most_common()])]
 for c, n in cats.most_common():
@@ -146,7 +146,7 @@ rows.append(('Top link', sq(html.unescape(top[2])), '', html.unescape(top[1]), '
 for g, ul in re.findall(r'<summary>(.*?)</summary>(.*?)</details>', aside, re.S):
     for k, v, body in re.findall(r'<input type="checkbox" data-k="(\w)" value="([^"]*)"[^>]*><span>(.*?)</span></label>', ul, re.S):
         href = re.search(r'<a href="([^"]+)', body)
-        rows.append((g, html.unescape(v), re.search(r'\((\d+)\)', body)[1], html.unescape(href[1]) if href else '', f'data-k="{k}"'))
+        rows.append((g, html.unescape(v), (re.findall(r'\((\d+)\)', body) or ['all'])[0], html.unescape(href[1]) if href else '', f'data-k="{k}"'))
 write_csv('left-menu.csv', ['group', 'option', 'products', 'name goes to', 'filter key'], rows)
 out = ['# Left menu', AUTO, 'The menu on the left of the page. On phones it opens from the **Categories & Filters** button. [Open as spreadsheet](left-menu.csv).', '',
        '- **Click a box**: filters the products on the page.', '- **Click a category name**: opens that category in the shop (the link in the table).', '- **Click any other name**: same as its box.', '',
@@ -160,7 +160,7 @@ for g in dict.fromkeys(r[0] for r in rows[1:]):
 SRC = json.loads((R/'src/asset-sources.json').read_text())
 TITLES = {'home-banners': ('Home banners', 'Everything the big banners use, one folder per banner.'), 'home-banners/hero': ('Hero banners', 'Photo at the top of the page: one file for computers, one for tablets and one for phones.'),
  'home-banners/express-delivery': ('Express Delivery bar', 'The gray "Express Delivery 2-Day" bar under the hero.'), 'home-banners/promo-carousel': ('Offers carousel', 'The four slides: Order in bulk, Order now get it faster, Visit us Burbank, Visit us Phoenix.'),
- 'home-banners/help-banners': ('Help banner', '"Not sure which part fits?".'), 'home-banners/contact': ('Contact banner', '"Have a question? Contact us today!".'),
+ 'home-banners/help-banners': ('Help banner', '"Not sure which part fits?".'), 'home-banners/technical-data': ('Technical Data banners', 'The two blue banners that open the Technical Data page: one under "Not sure which part fits?", one at the top of Technical Data. Both use the same background.'), 'home-banners/contact': ('Contact banner', '"Have a question? Contact us today!".'),
  'logos': ('Logos', 'The two companies: **L.A. Grinding** and **Arizona Grinding**. The white files are for dark backgrounds, so they look empty on a white page: see the [preview on navy](../../../docs/screenshots/logos.png).\n\nMachine makers (Cumberland, Nelmor, Rapid...) are always written as **text**. Their logos may not be used.'),
  'icons-and-ui': ('Icons, support graphics and buttons', 'Small interface pieces.'), 'icons-and-ui/flaticons': ('Flat icons', 'Header menu icons (one per industry, transparent PNG) and the browser tab icon. The icons of the FAQs are Font Awesome, from the site theme.'),
  'icons-and-ui/support': ('Support graphics', 'The saw blade on the cards is orange; CSS turns it gray until hover.'), 'products': ('Product photos by category', 'One folder per shop category.'),

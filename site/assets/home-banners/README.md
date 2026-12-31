@@ -9,3 +9,4 @@ Everything the big banners use, one folder per banner.
 | [`help-banners/`](help-banners/) | 1 |
 | [`hero/`](hero/) | 3 |
 | [`promo-carousel/`](promo-carousel/) | 8 |
+| [`technical-data/`](technical-data/) | 3 |

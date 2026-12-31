@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **The navbar and the footer are exactly the same as on the [lagrinding.com](https://lagrinding.com/) homepage.** Don't rebuild them, just copy and paste them from there.
 
-This page replaces [lagrinding.com/granulators-for-recycling-plastic](https://lagrinding.com/granulators-for-recycling-plastic/) and shows all 243 granulator knives, screens and shredder parts of the shop. **Once this one is live, delete the old page.**
+This page replaces [lagrinding.com/granulators-for-recycling-plastic](https://lagrinding.com/granulators-for-recycling-plastic/) and shows all the granulator knives, screens and shredder parts of the shop. **Once this one is live, delete the old page.**
 
 ### 👉 [See the page](https://la-grinding-granulators.vercel.app/granulators-for-recycling-plastic/)
 

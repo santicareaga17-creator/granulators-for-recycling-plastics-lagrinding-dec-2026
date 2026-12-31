@@ -30,6 +30,7 @@ Offers carousel,Hours & Directions (Arizona Grinding: hours and directions),Open
 Offers carousel,Previous,Moves the carousel,(on this page),,,
 Offers carousel,Next,Moves the carousel,(on this page),,,
 Banner: Not sure which part fits?,Request a Quote,Opens the Granulators Request pop-up,#granulatorsModal,Help finding a part,,
+Banners: Technical Data page,See Technical Data,Opens the page,https://la-grinding-technical-data.vercel.app/product-category/granulators/technical-data/,,,td-pill
 Shop by Industry,Plastic (card),Opens the page,https://lagrinding.com/shop/?swoof=1&pa_main-industry=plastic,,,
 Shop by Industry,See products (See Plastic products on this page),Filters the product list on this page: Industry = Plastic,#products,,,gr-see
 Shop by Industry,Recycling and Waste management (card),Opens the page,https://lagrinding.com/shop/?swoof=1&pa_main-industry=recycling-and-waste-management,,,
